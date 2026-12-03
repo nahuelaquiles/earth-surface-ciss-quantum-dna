@@ -55,7 +55,6 @@ This repository contains the complete open-quantum spin-dynamics solvers, astrod
 │   └── fig4_open_data_terrestrial_genomics_audit.{png,svg}
 └── manuscript/
     ├── rsif_earth_surface_ciss_quantum_dna.tex   # Main Manuscript LaTeX source (J. R. Soc. Interface format)
-    ├── rsif_earth_surface_ciss_quantum_dna.pdf   # Compiled Main Manuscript PDF (22 pages)
     ├── rsif_electronic_supplementary_material.tex # Electronic Supplementary Material LaTeX source (Sections S1-S3, Tables S1-S5)
     ├── rsif_electronic_supplementary_material.pdf # Compiled Electronic Supplementary Material PDF (9 pages)
     └── references.bib                            # Complete 71-entry BibTeX database

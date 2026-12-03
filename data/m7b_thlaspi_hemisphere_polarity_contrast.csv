@@ -1,0 +1,11 @@
+metric,n_south,n_north,south_value,north_median,north_mean,note
+B_tot_uT,1,22,31.02128553428951,53.8871437665679,54.03495319331501,Underpowered (n_south=1); descriptive only
+B_z_uT,1,22,-23.36809574202352,50.346020474988265,50.53226057706325,Underpowered (n_south=1); descriptive only
+singleton_tips,1,22,25.0,17.5,18.545454545454547,Underpowered (n_south=1); descriptive only
+rare_tips,1,22,63.0,64.5,66.27272727272727,Underpowered (n_south=1); descriptive only
+retro_singleton,1,22,25.0,15.0,16.181818181818183,Underpowered (n_south=1); descriptive only
+dna_singleton,1,22,0.0,2.0,2.3636363636363638,Underpowered (n_south=1); descriptive only
+common_tips,1,22,167.0,131.0,134.9090909090909,Underpowered (n_south=1); descriptive only
+median_cov,1,22,13.0,16.0,16.0,Underpowered (n_south=1); descriptive only
+Altitude,1,22,38.0,408.0,833.5909090909091,Underpowered (n_south=1); descriptive only
+abs_lat,1,22,51.73,41.894999999999996,43.32045454545454,Underpowered (n_south=1); descriptive only

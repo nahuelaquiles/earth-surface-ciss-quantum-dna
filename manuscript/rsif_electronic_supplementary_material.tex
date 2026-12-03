@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Electronic Supplementary Material}\\[6pt]
+\large Phase boundaries for astrodynamic chirality-induced spin selectivity in Earth-surface DNA mutagenesis: open-quantum models and genomic tests}
+
+\author{
+  Nahuel Aquiles Garcia\textsuperscript{1,2,*}\\[4pt]
+  \small\textsuperscript{1}Independent Researcher, GECORP, Av. Juan Manuel de Rosas 899, San Miguel del Monte, Buenos Aires, Argentina\\
+  \small\textsuperscript{2}Department of Clinical Biochemistry, Aalborg University Hospital, Aalborg, Denmark\\
+  \small\textsuperscript{*}Author for correspondence (\texttt{gecorpinfo@gmail.com})
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Reproducibility archive:} All scripts, input/output datasets, figures, and LaTeX sources reproducing every equation and table in the main article and this Electronic Supplementary Material (ESM) are publicly archived at \url{https://github.com/nahuelaquiles/earth-surface-ciss-quantum-dna}~\citep{garcia2026_github}.
+
+\tableofcontents
+\clearpage
+
+\section{Complete Open-Quantum CISS--GKSL Mathematical Formulation}
+\label{sec:esm_s1}
+
+\subsection{Hilbert and Liouville space construction}
+\label{sec:esm_s1_1}
+
+Let $\mathcal{H}_{e1} \cong \mathbb{C}^2$ and $\mathcal{H}_{e2} \cong \mathbb{C}^2$ denote the spin-$\tfrac{1}{2}$ state spaces of the donor and acceptor unpaired electrons, and let $\mathcal{H}_{n,j} \cong \mathbb{C}^3$ denote the spin-$1$ Hilbert space of the $j$-th $^{14}\mathrm{N}$ nucleus ($j = 1, \dots, M$; $M \in \{1, 2\}$). The composite Hilbert space is
+\begin{equation}
+  \mathcal{H} = \mathcal{H}_{e1} \otimes \mathcal{H}_{e2} \otimes \bigotimes_{j=1}^{M} \mathcal{H}_{n,j},
+  \qquad
+  d = \dim\mathcal{H} = 4 \cdot 3^{M} \in \{12, 36\},
+\end{equation}
+with nuclear spin multiplicity $Z_I = 3^{M} \in \{3, 9\}$. Using standard column-stacking vectorization $\mathrm{vec}(\cdot): \mathbb{C}^{d \times d} \to \mathbb{C}^{d^2}$ satisfying $\mathrm{vec}(A \rho B) = (B^\top \otimes A)\,\mathrm{vec}(\rho)$, any linear superoperator acts on $\mathbb{C}^{d^2}$ ($\dim\mathcal{L} = 144$ for $M=1$; $\dim\mathcal{L} = 1{,}296$ for $M=2$):
+\begin{align}
+  \mathrm{vec}\!\left(-\mathrm{i}[H, \rho]\right)
+    &= -\mathrm{i}\!\left(\mathbb{I}_d \otimes H - H^\top \otimes \mathbb{I}_d\right)\mathrm{vec}(\rho), \\
+  \mathrm{vec}\!\left(-\tfrac{1}{2}\{P, \rho\}\right)
+    &= -\tfrac{1}{2}\!\left(\mathbb{I}_d \otimes P + P^\top \otimes \mathbb{I}_d\right)\mathrm{vec}(\rho), \\
+  \mathrm{vec}\!\left(L \rho L^\dagger - \tfrac{1}{2}\{L^\dagger L, \rho\}\right)
+    &= \left(L^* \otimes L - \tfrac{1}{2}\mathbb{I}_d \otimes L^\dagger L - \tfrac{1}{2}(L^\dagger L)^\top \otimes \mathbb{I}_d\right)\mathrm{vec}(\rho).
+\end{align}
+All Liouvillian matrices are assembled in compressed sparse column (CSC) format and solved directly via sparse LU factorization (\texttt{scipy.sparse.linalg.spsolve}) without time-stepping discretization error.
+
+\subsection{Spin operators, physical constants, hyperfine tensors, and dipolar coupling}
+\label{sec:esm_s1_2}
+
+All frequencies are expressed in angular units of $\mathrm{rad}\,\mu\mathrm{s}^{-1}$ ($1\,\mathrm{MHz} = 2\pi\,\mathrm{rad}\,\mu\mathrm{s}^{-1}$). Fundamental CODATA constants used identically across all solvers are:
+\begin{align}
+  g_e &= 2.00231930436, & \mu_{\mathrm{B}} &= 9.2740100783 \times 10^{-24}\,\mathrm{J\,T^{-1}}, \\
+  \hbar &= 1.054571817 \times 10^{-34}\,\mathrm{J\,s}, & \mu_0 &= 4\pi \times 10^{-7}\,\mathrm{N\,A^{-2}}, \\
+  \gamma_e &= \frac{g_e \mu_{\mathrm{B}}}{\hbar} = 0.176085963\,\mathrm{rad}\,\mu\mathrm{s}^{-1}\,\mu\mathrm{T}^{-1}, &
+  \frac{\gamma_e}{2\pi} &= 28.0249514\,\mathrm{MHz\,mT^{-1}}.
+\end{align}
+At Earth-surface reference field $B_0 = 50\,\mu\mathrm{T}$, the electron Larmor frequency is $\omega_{\mathrm{L}} = \gamma_e B_0 = 8.80430\,\mathrm{rad}\,\mu\mathrm{s}^{-1}$, corresponding to $f_{\mathrm{L}} = 1.40125\,\mathrm{MHz}$ and Larmor period $T_{\mathrm{L}} = 1/f_{\mathrm{L}} = 713.650\,\mathrm{ns}$.
+
+Electron spin operators are $S_{\alpha,q} = \tfrac{1}{2}\sigma_{\alpha,q}$ ($q \in \{x,y,z\}$) embedded on radical $\alpha \in \{1,2\}$, and $^{14}\mathrm{N}$ spin-$1$ matrices are
+\begin{equation}
+  I_x = \frac{1}{\sqrt{2}}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}, \qquad
+  I_y = \frac{1}{\sqrt{2}}\begin{pmatrix}0&-\mathrm{i}&0\\\mathrm{i}&0&-\mathrm{i}\\0&\mathrm{i}&0\end{pmatrix}, \qquad
+  I_z = \begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.
+\end{equation}
+Each axial hyperfine tensor $\mathbf{A}_j^{\mathrm{diag}} = \mathrm{diag}(A_{\perp,j}, A_{\perp,j}, A_{\parallel,j})$ (in mT, converted via $1000\,\gamma_e$ to $\mathrm{rad}\,\mu\mathrm{s}^{-1}$) is rotated into the molecular chiral-axis frame ($\hat{\mathbf{z}}_{\mathrm{mol}} = \hat{\mathbf{u}}$) by $\mathbf{A}_j = R_z(\alpha_j) R_y(\beta_j) \mathbf{A}_j^{\mathrm{diag}} R_y(\beta_j)^\top R_z(\alpha_j)^\top$, with benchmark parameters:
+\begin{itemize}
+  \item \textbf{Flavin N5 ($\mathrm{FAD^{\bullet-}}$, radical 1):} $\mathbf{A}_1^{\mathrm{diag}} = \mathrm{diag}(0, 0, 1.75)\,\mathrm{mT}$, $(\alpha_1, \beta_1) = (0^\circ, 35^\circ)$.
+  \item \textbf{Flavin N10 ($\mathrm{FAD^{\bullet-}}$, radical 1):} $\mathbf{A}_2^{\mathrm{diag}} = \mathrm{diag}(0, 0, 0.605)\,\mathrm{mT}$, $(\alpha_2, \beta_2) = (0^\circ, 35^\circ)$.
+  \item \textbf{Tryptophan N1 ($\mathrm{TrpH^{\bullet+}}$, radical 2):} $\mathbf{A}_2^{\mathrm{diag}} = \mathrm{diag}(0, 0, 1.08)\,\mathrm{mT}$, $(\alpha_2, \beta_2) = (40^\circ, 65^\circ)$.
+  \item \textbf{G-quadruplex neutral guanine N2 ($\mathrm{G(N2\text{--}H)^{\bullet}}$, radical 2):} $\mathbf{A}_2^{\mathrm{diag}} = \mathrm{diag}(0, 0, 1.30)\,\mathrm{mT}$, $(\alpha_2, \beta_2) = (30^\circ, 60^\circ)$.
+\end{itemize}
+
+For two point-dipole electrons separated by distance $r$ along unit vector $\hat{\mathbf{u}}$, the dipole--dipole energy prefactor is $E_D(r) = \frac{\mu_0}{4\pi}\frac{(g_e\mu_{\mathrm{B}})^2}{r^3}$ ($E_D/h = 52.041016\,\mathrm{MHz\,nm}^3 / r^3$). Defining the standard spectroscopic zero-field-splitting parameter $|D(r)| = \frac{3}{2} E_D(r)/h = 78.061524\,\mathrm{MHz\,nm}^3 / r^3$ and $D_{\mathrm{rad}}(r) = 2\pi|D(r)|$, the dipolar Hamiltonian is
+\begin{equation}
+  H_D(r) = \frac{2}{3} D_{\mathrm{rad}}(r)\!\left[\mathbf{S}_1 \cdot \mathbf{S}_2 - 3(\mathbf{S}_1 \cdot \hat{\mathbf{u}})(\mathbf{S}_2 \cdot \hat{\mathbf{u}})\right].
+\end{equation}
+Evaluating diagonal elements in the electronic singlet--triplet basis quantized along $\hat{\mathbf{u}}$ ($\ket{S}, \ket{T_0}, \ket{T_\pm}$) gives $\bra{S}H_D\ket{S} = 0$, $\bra{T_0}H_D\ket{T_0} = +\tfrac{2}{3}D_{\mathrm{rad}}$, and $\bra{T_\pm}H_D\ket{T_\pm} = -\tfrac{1}{3}D_{\mathrm{rad}}$, confirming the exact spectroscopic splitting $|\bra{T_0}H_D\ket{T_0} - \bra{T_\pm}H_D\ket{T_\pm}| = D_{\mathrm{rad}}(r) = 2\pi|D(r)|$. At $r_{\mathrm{ref}} = 1.90\,\mathrm{nm}$, $|D| = 11.380890\,\mathrm{MHz}$.
+
+\subsection{CISS projectors, Lindblad spin relaxation proof, and temperature scaling}
+\label{sec:esm_s1_3}
+
+Following~\citet{luo2021}, \citet{fay2023}, and~\citet{smith2025}, charge separation through a chiral bridge with spin-selectivity angle $\chi$ prepares the coherent electronic projector $P_{\mathrm{init}}(\chi) = \ket{\psi(\chi)}\bra{\psi(\chi)}$ with $\ket{\psi(\chi)} = \cos(\chi/2)\ket{S} + \sin(\chi/2)\ket{T_0}$. Reverse electron transfer back across the same chiral bridge flips the chirality sign ($\chi \to -\chi$), giving $P_{\mathrm{rec}}(\chi) = P_{\mathrm{init}}(-\chi) \otimes \mathbb{I}_I$. In the incoherent-polarization-only control, off-diagonal $\ket{S}\bra{T_0}$ coherences are zeroed:
+\begin{equation}
+  P_{\mathrm{init}}^{\mathrm{incoh}}(\chi) = \cos^2\!\left(\frac{\chi}{2}\right)\ket{S}\bra{S} + \sin^2\!\left(\frac{\chi}{2}\right)\ket{T_0}\bra{T_0}.
+\end{equation}
+
+For local isotropic random-field spin relaxation on electron $\alpha \in \{1,2\}$ using Hermitian Pauli operators $\sigma_{\alpha,q} = 2 S_{\alpha,q}$ ($\sigma_{\alpha,q}^2 = \mathbb{I}$), the dissipator is
+\begin{equation}
+  \mathcal{D}_{\mathrm{rel},\alpha}(\rho) = \frac{1}{4\tau_{\mathrm{rel},\alpha}} \sum_{q\in\{x,y,z\}} \left(\sigma_{\alpha,q}\rho\sigma_{\alpha,q} - \rho\right)
+  = \frac{1}{\tau_{\mathrm{rel},\alpha}} \sum_{q\in\{x,y,z\}} \left(S_{\alpha,q}\rho S_{\alpha,q} - \tfrac{1}{4}\rho\right).
+\end{equation}
+On any Pauli component $\sigma_{\alpha,p}$ ($p\in\{x,y,z\}$) of a single-spin Bloch expansion $\rho = \tfrac{1}{2}(\mathbb{I} + \mathbf{r}\cdot\boldsymbol{\sigma})$, the identity $\sum_q \sigma_q \sigma_p \sigma_q = -\sigma_p$ implies
+\begin{equation}
+  \mathcal{D}_{\mathrm{rel},\alpha}(\sigma_{\alpha,p}) = \frac{1}{4\tau_{\mathrm{rel},\alpha}}(-\sigma_{\alpha,p} - 3\sigma_{\alpha,p}) = -\frac{1}{\tau_{\mathrm{rel},\alpha}}\sigma_{\alpha,p},
+\end{equation}
+proving exact isotropic relaxation with $T_{1,\alpha} = T_{2,\alpha} = \tau_{\mathrm{rel},\alpha}$.
+
+Integrating the master equation $\dot{\rho} = \mathcal{L}\rho$ over $t \in [0,\infty)$ with $\lim_{t\to\infty}\rho(t) = 0$ yields the exact time-integrated density matrix $\bar{\rho} = \int_0^\infty \rho(t)\,\mathrm{d}t = (-\mathcal{L})^{-1}\rho_0$, so $\Phi_b = k_b \operatorname{Tr}[P_{\mathrm{rec}}(\chi)\bar{\rho}]$ and $\Phi_f = k_f \operatorname{Tr}[\bar{\rho}]$. Taking the trace of $-\rho_0 = \mathcal{L}\bar{\rho}$ and using $\operatorname{Tr}([H,\bar{\rho}]) = 0$ and $\operatorname{Tr}(\mathcal{D}_{\mathrm{rel}}(\bar{\rho})) = 0$ immediately proves exact probability conservation:
+\begin{equation}
+  1 = \operatorname{Tr}(\rho_0) = k_b \operatorname{Tr}[P_{\mathrm{rec}}(\chi)\bar{\rho}] + k_f \operatorname{Tr}[\bar{\rho}] = \Phi_b + \Phi_f.
+\end{equation}
+Because $H(\mathbf{B})$ contains no explicit temperature dependence and the thermal energy ($k_{\mathrm{B}}T = 26.727\,\mathrm{meV}$ at $310.15\,\mathrm{K}$ [$37^\circ\mathrm{C}$] versus $25.262\,\mathrm{meV}$ at $293.15\,\mathrm{K}$ [$20^\circ\mathrm{C}$]) exceeds nuclear Zeeman splittings by $>10^8$ across all physiological habitats, temperature governs spin viability strictly through $\tau_{\mathrm{rel}}(T)$ and kinetic escape rates. Thus, phase boundaries audited at $37^\circ\mathrm{C}$ act as a conservative upper-temperature bound applicable with equal or slightly longer coherence lifetimes to plants, ectotherms, and microbes at $15$--$25^\circ\mathrm{C}$.
+
+\subsection{Antithetic Overhauser spin-bath quadrature and spherical tumbling proof}
+\label{sec:esm_s1_4}
+
+To capture unresolved $^{1}\mathrm{H}$ and $^{14}\mathrm{N}$ nuclear spin baths beyond the quantized core, quasi-static local Gaussian fields $\mathbf{B}_{\mathrm{ov},\alpha} \sim \mathcal{N}(\mathbf{0}, \sigma_\alpha^2 \mathbf{I}_3)$ are added via $H_{\mathrm{ov}} = \gamma_e (\mathbf{B}_{\mathrm{ov},1}\cdot\mathbf{S}_1 + \mathbf{B}_{\mathrm{ov},2}\cdot\mathbf{S}_2)$. Variance-reduced antithetic sampling draws $N/2 = 128$ independent normal pairs $(\mathbf{z}_1^{(m)}, \mathbf{z}_2^{(m)})$ (fixed seed \texttt{20261203}) and pairs each with its exact sign inverse $(-\mathbf{z}_1^{(m)}, -\mathbf{z}_2^{(m)})$ ($N=256$ total realizations), guaranteeing exact zero sample mean of the bath field. Standard errors are computed across the $N/2 = 128$ independent antithetic pair averages.
+
+Under isotropic rotational tumbling in solution, every orientation $\hat{\mathbf{b}} = \mathbf{B}/B_0$ on the unit sphere $S^2$ is sampled with uniform probability, so the orientation-averaged yield $\langle \Phi_b(\mathbf{B})\rangle_{S^2} = \frac{1}{4\pi}\int_{S^2} \Phi_b(B_0 \hat{\mathbf{b}})\,\mathrm{d}\Omega$ satisfies $\langle \Phi_b(+\mathbf{B})\rangle_{S^2} = \langle \Phi_b(-\mathbf{B})\rangle_{S^2}$ identically by the change of variables $\hat{\mathbf{b}} \mapsto -\hat{\mathbf{b}}$ (verified numerically to $-2.22 \times 10^{-16}$). Partial cellular alignment with aligned fraction $f_{\mathrm{align}} \in [0, 1]$ therefore scales any odd-parity yield contrast linearly by $f_{\mathrm{align}}$.
+
+\section{Astrodynamic Forcing, Diurnal Photolesion ODE, and Power Equations}
+\label{sec:esm_s2}
+
+\subsection{NASA OMNI2 storm calibration and geographic coordinate conventions}
+\label{sec:esm_s2_1}
+
+Daily solar-wind and geomagnetic records ($N = 1{,}461$ days, 2021--2024) from the NASA/GSFC OMNI2 archive were spectrally analysed via periodogram decomposition, resolving the Bartels solar-rotation harmonic ($28.10\,\mathrm{d}$) and Russell--McPherron semiannual peak ($182.6\,\mathrm{d}$). Storm horizontal-field depressions $\Delta B_{\mathrm{storm}}(t)$ were calibrated from the OMNI2 Parker solar-wind coupling proxy modulated by heliographic latitude $(1 - 0.25\sin^2\lambda_\odot)$ and scaled linearly to the observed May 2024 G5 (Gannon) storm peak ($\Delta B = -412.0\,\mathrm{nT}$ on 2024 DOY~132), with associated geomagnetic inclination perturbation $\Delta I = (43.3 / 50^2)\,\Delta H$ ($\Delta I = -7.14\,\mathrm{mrad}$ at $-412\,\mathrm{nT}$).
+
+Two explicit geographic SAA-versus-Pole anchor pairs are used across the analyses and reported distinctly:
+\begin{itemize}
+  \item \textbf{Single-nucleus astrodynamic phase-boundary audit (Main Table~2, \texttt{R6}):} SAA $(B = 25\,\mu\mathrm{T}, \theta = 20^\circ)$ versus high-latitude Pole $(B = 65\,\mu\mathrm{T}, \theta = 75^\circ)$.
+  \item \textbf{Multi-nucleus, Overhauser-bath, and chromatin LSD1 benchmarks (Main Tables~3--4 and Table~\ref{tab:esm_bath}):} SAA $(B = 23\,\mu\mathrm{T}, \theta = 50^\circ)$ versus Pole $(B = 65\,\mu\mathrm{T}, \theta = 5^\circ)$ and Equator $(B = 35\,\mu\mathrm{T}, \theta = 90^\circ)$, aligning $\theta$ directly with the zenith-to-chiral complement of geomagnetic inclination.
+\end{itemize}
+
+\subsection{Diurnal photolesion kinetic ODE and multi-class elasticity routing}
+\label{sec:esm_s2_2}
+
+Let $U(t)$ denote the cellular density of unrepaired UV-B cyclobutane pyrimidine dimers (CPDs) over a $24\,\mathrm{h}$ diurnal cycle:
+\begin{equation}
+  \frac{\mathrm{d}U}{\mathrm{d}t} = R_{\mathrm{UV}}(t) - \left[k_{\mathrm{PHR}}(t) + k_{\mathrm{NER}}(t)\right] U(t),
+\end{equation}
+where daytime solar UV-B lesion induction follows a truncated positive half-sine $R_{\mathrm{UV}}(t) = \max[0, \sin(\pi(t-6)/12)]$ for $t \in [6, 18]\,\mathrm{h}$, photolyase repair rate $k_{\mathrm{PHR}}(t) = k_{\mathrm{PHR},0}\,\Phi_{\mathrm{rep}}(t)\,\max[0, \sin(\pi(t-6)/12)]^{0.5}$ ($k_{\mathrm{PHR},0} = 1.2\,\mathrm{h}^{-1}$), and circadian XPA-gated nucleotide excision repair follows $k_{\mathrm{NER}}(t) = k_{\mathrm{NER},0}\,[1 + A_{\mathrm{XPA}}\cos(2\pi(t-\phi_{\mathrm{XPA}})/24)]$ ($k_{\mathrm{NER},0} = 0.25\,\mathrm{h}^{-1}$; $A_{\mathrm{XPA}} = 0.50$ for photolyase-active surface cells, and $A_{\mathrm{XPA}} = 0.60$, $k_{\mathrm{PHR},0} = 0$ for the human photolyase-null circadian control comparing aligned $\phi_{\mathrm{XPA}} = 16\,\mathrm{h}$ versus misaligned $\phi_{\mathrm{XPA}} = 4\,\mathrm{h}$). The ODE is integrated via an exact piecewise-constant exponential integrator ($\Delta t = 0.05\,\mathrm{h}$) for six diurnal cycles to reach exact periodic steady state. S-phase lesion conversion is weighted by a circular von Mises replication probability density $w_S(t; \mu_S, \kappa=2.0)$ averaged over nighttime ($\mu_S = 0\,\mathrm{h}$) and midday ($\mu_S = 12\,\mathrm{h}$) replication peaks:
+\begin{equation}
+  \mathcal{M}_{\mathrm{lin}} = \int_0^{24} w_S(t)\, U(t)\,\mathrm{d}t,
+  \qquad
+  \mathcal{M}_{\mathrm{quad}} = \int_0^{24} w_S(t)\, U(t)^2\,\mathrm{d}t.
+\end{equation}
+Numerical perturbation of $\Phi_{\mathrm{rep}}$ yields the exact surface elasticities $e_{\mathrm{lin}} = |\mathrm{d}\ln\mathcal{M}_{\mathrm{lin}} / \mathrm{d}\ln\Phi_{\mathrm{rep}}| = 0.8093$ (SNVs) and $e_{\mathrm{quad}} = |\mathrm{d}\ln\mathcal{M}_{\mathrm{quad}} / \mathrm{d}\ln\Phi_{\mathrm{rep}}| = 1.6654$ (fork-collapse indels, duplications, intra-TAD rearrangements, and DDR-primed retrotranspositions).
+
+\subsection{Two-sample Poisson statistical power and minimum alignment fraction}
+\label{sec:esm_s2_3}
+
+Comparing two experimental arms with expected de novo mutation counts $N$ and $N(1 + \delta)$ ($\delta = |\Delta\mu/\mu|$) under a Poisson variance-stabilized two-sided test at significance level $\alpha = 0.01$ ($z_{1-\alpha/2} = 2.5758$) and statistical power $1 - \beta = 0.80$ ($z_{0.80} = 0.8416$) requires
+\begin{equation}
+  N_{80\%} = \frac{2(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2} = \frac{23.357}{\delta^2}.
+\end{equation}
+Because $e_{\mathrm{quad}}/e_{\mathrm{lin}} = 2.058$, non-coding structural/TE readouts lower $N_{80\%}$ by $(2.058)^2 = 4.235\times$ relative to point mutations. In the single-nucleus CISS-optimized polarity-flip limit ($\Delta\mu_{\mathrm{SV}} = 16.21\%$), maintaining a $1\%$ SV polarity contrast under partial cellular alignment requires $f_{\mathrm{align}} \ge 1\% / 16.21\% = 6.17\%$.
+
+\section{Open-Data Terrestrial Genomics Statistical Models and Diagnostics}
+\label{sec:esm_s3}
+
+\subsection{IGRF-14 geomagnetic field evaluation}
+\label{sec:esm_s3_1}
+
+At each accession's geodetic coordinates $(\varphi, \lambda, h)$, geocentric spherical coordinates were transformed via the WGS84 reference ellipsoid and evaluated against the official IAGA IGRF-14 spherical harmonic Gauss coefficients ($n=1\dots 13$, epoch $2015.0$)~\citep{igrf14_zenodo} using Schmidt semi-normalized associated Legendre functions to obtain total intensity $|B|$ ($\mu\mathrm{T}$), inclination $I$ (deg), and vertical component $B_z = |B|\sin I$ ($\mu\mathrm{T}$).
+
+\subsection{Confounder-controlled log-count regressions, FWL permutations, and $\mathrm{MDE}_{80\%}$}
+\label{sec:esm_s3_2}
+
+For each TE polymorphism count $y_i$ (singleton insertions, rare insertions, singleton deletions, retrotransposon singletons, DNA-transposon singletons), I fit ordinary least squares on $Y_i = \log(1 + y_i)$ with population-standardized geomagnetic predictor $X_i = (g_i - \bar{g}) / s_g$ (\texttt{ddof=0}):
+\begin{equation}
+  \log(1 + y_i) = \beta_0 + \beta X_i + \boldsymbol{\gamma}^\top \mathbf{Z}_i + \varepsilon_i.
+\end{equation}
+Covariate vectors $\mathbf{Z}_i$ are strictly dataset-specific:
+\begin{itemize}
+  \item \textbf{\textit{A. thaliana} 1001G/TEPID ($n=190$ complete cases; accession \texttt{Ragl-1}, ecotype ID \texttt{7314}, excluded from climate models due to missing WorldClim rasters):} \texttt{M2} includes \texttt{srad\_annual}, \texttt{bio\_01}, \texttt{bio\_12}, $|\text{latitude}|$, and broad population group indicators \texttt{C(group)}; \texttt{M2\_full} adds \texttt{longitude}, glacial-relict indicator (\texttt{is\_relict\_num}), and Americas indicator (\texttt{is\_americas}).
+  \item \textbf{\textit{T. arvense} ($n=278$):} \texttt{M2} includes \texttt{median\_cov}, \texttt{Altitude}, $|\text{latitude}|$, and population region indicators \texttt{C(Region)}.
+\end{itemize}
+Standard errors use the HC3 jackknife-like heteroskedasticity-consistent estimator $\hat{V}_{\mathrm{HC3}} = (\mathbf{W}^\top\mathbf{W})^{-1}\left[\sum_i \frac{\hat{e}_i^2}{(1-h_{ii})^2}\mathbf{w}_i\mathbf{w}_i^\top\right](\mathbf{W}^\top\mathbf{W})^{-1}$. Collinearity is quantified by $\mathrm{VIF}_X = (1 - R^2_{X \sim \mathbf{Z}})^{-1}$. Non-parametric inference uses within-group Frisch--Waugh--Lovell (FWL) residual permutation ($N_{\mathrm{perm}} = 2{,}000$), permuting the residualized predictor $\tilde{X}_i$ strictly within population strata. The $80\%$-power minimum detectable percentage effect ($\alpha = 0.05$, two-sided) is
+\begin{equation}
+  \mathrm{MDE}_{80\%} = \left(\exp\!\left[(z_{0.975} + z_{0.80})\,\mathrm{SE}_{\mathrm{HC3}}\right] - 1\right) \times 100\%
+  \approx \left(\exp(2.8\,\mathrm{SE}_{\mathrm{HC3}}) - 1\right) \times 100\%.
+\end{equation}
+
+\section{Supplementary Tables}
+\label{sec:esm_tables}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Non-collinear hyperfine--dipolar tilt verification and coherent vs incoherent-polarization-only CISS control ($r = 1.90\,\mathrm{nm}$, $B_0 = 50\,\mu\mathrm{T}$, $\tau_{\mathrm{rel}} = 2.0\,\mu\mathrm{s}$, $\chi = 60^\circ$).} Panel~A sweeps the hyperfine tilt angle $\beta_{\mathrm{hf}}$ relative to the dipolar/chiral axis; Panel~B contrasts the full coherent CISS state against the incoherent diagonal-population control at $k_b = 50\,\mu\mathrm{s}^{-1}$.}
+  \label{tab:esm_noncol}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Tilt angle $\beta_{\mathrm{hf}}$ / control & Base $\Delta\Phi_{\mathrm{tot}}$ & Base max asym. & CISS $\Delta\Phi_{\mathrm{tot}}$ & CISS $\Delta\Phi_{\mathrm{sym}}$ & CISS max asym. & Enhancement ratio \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Panel A: Non-collinear hyperfine--dipolar tilt sweep ($k_b = 20\,\mu\mathrm{s}^{-1}$, $k_f = 0.5\,\mu\mathrm{s}^{-1}$)}} \\
+$0.0^\circ$ & $0.13\%$ & $1.67 \times 10^{-14}\%$ & $0.42\%$ & $0.38\%$ & $0.10\%$ & $3.18\times$ \\
+$15.0^\circ$ & $0.11\%$ & $3.33 \times 10^{-14}\%$ & $3.52\%$ & $0.44\%$ & $1.75\%$ & $32.79\times$ \\
+$35.0^\circ$ & $0.06\%$ & $7.22 \times 10^{-14}\%$ & $6.89\%$ & $0.84\%$ & $3.45\%$ & $125.19\times$ \\
+$54.7^\circ$ & $0.03\%$ & $8.88 \times 10^{-14}\%$ & $4.06\%$ & $1.68\%$ & $1.99\%$ & $131.71\times$ \\
+$75.0^\circ$ & $0.21\%$ & $4.44 \times 10^{-14}\%$ & $7.62\%$ & $2.28\%$ & $3.50\%$ & $35.72\times$ \\
+$90.0^\circ$ & $0.42\%$ & $3.89 \times 10^{-14}\%$ & $4.55\%$ & $1.84\%$ & $2.24\%$ & $10.85\times$ \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Panel B: Coherent CISS vs incoherent-polarization-only control ($k_b = 50\,\mu\mathrm{s}^{-1}$, $\beta_{\mathrm{hf}} = 35^\circ$, $\chi = 60^\circ$)}} \\
+    Full coherent CISS ($\ket{S}\bra{T_0}$ intact) & --- & --- & $8.03\%$ & --- & $8.00\%$ & Coherent odd-parity \\
+    Incoherent polarization only ($\ket{S}\bra{T_0}=0$) & --- & --- & $0.031\%$ & --- & $1.04 \times 10^{-13}\%$ & Parity collapsed \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Multi-class non-coding DNA alteration routing across all five mutational classes.} Surface photolyase elasticities ($e_{\mathrm{lin}} = 0.809$, $e_{\mathrm{quad}} = 1.665$), CISS polarity-flip and diurnal vector-sweep mutation shifts (1N reference limit), and human photolyase-null circadian XPA phase-contrast amplification. Every class is $100\%$ orthogonal to $^{40}\mathrm{K}$ $\beta$-decay.}
+  \label{tab:esm_routing}
+  {\footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{3.2cm}p{4.3cm}lcccc@{}}
+    \toprule
+    Alteration class & Primary non-coding target & Scaling & Elast. & Pol. flip & Diurnal & XPA ratio \\
+    \midrule
+SNVs ($\mathrm{C>T}$, $\mathrm{CC>TT}$, $\mathrm{G>T}$) & Distal intergenic $>50$\,kb, HARs/HAQERs, G4/GG/GGG tracts & Linear ($\propto U^1$) & $0.809$ & $7.88\%$ & $1.42\%$ & $2.507\times$ \\
+Small \& large indels (ID8/ID6) & Constitutive heterochromatin, tandem repeats, distal intergenic & Quadratic ($\propto U^2$) & $1.665$ & $16.21\%$ & $2.92\%$ & $4.943\times$ \\
+Tandem \& segmental duplications & Repeat-rich intergenic \& G4-flanked non-coding domains & Quadratic ($\propto U^2$) & $1.665$ & $16.21\%$ & $2.92\%$ & $4.943\times$ \\
+Structural rearrangements (inversions, translocations, eccDNA) & 3D fractal-globule intra-TAD non-coding contacts \& repeat clusters & Quadratic ($\propto U^2$) & $1.665$ & $16.21\%$ & $2.92\%$ & $4.943\times$ \\
+Viral \& non-viral retrotranspositions (LINE-1, Alu, SVA, LTR/Ty/Copia) & Constitutive heterochromatin \& active TE families (yeast Ty, plant Copia/Gypsy, human LINE-1) & Quadratic ($\propto U^2$) & $1.665$ & $16.21\%$ & $2.92\%$ & $4.943\times$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Extended $N=256$ antithetic Overhauser spin-bath architecture sweep (Panel~A) and G-quadruplex $[\mathrm{FAD^{\bullet-}\text{--}G(N2\text{--}H)^{\bullet}}]$ distance--lifetime sensitivity map (Panel~B) at $\chi = 60^\circ$.}}
+  \label{tab:esm_bath}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \multicolumn{6}{l}{\textit{Panel A: Antithetic Overhauser bath sweep ($N=256$ realizations per non-zero $\sigma_1$; $k_b = 50\,\mu\mathrm{s}^{-1}$, $k_f = 0.5\,\mu\mathrm{s}^{-1}$)}} \\
+    Architecture ($r$, $\tau_{\mathrm{rel}}$) & $\sigma_1 / \sigma_2$ (mT) & $\sigma_1$ (MHz) & $|\Delta\Phi_{\mathrm{pol}}|$ ($\text{mean}\pm\text{SE}$) & $\Delta\Phi_{\mathrm{Pole-SAA}}$ ($\text{mean}\pm\text{SE}$) & $\Delta\Phi_{\mathrm{HMF}}$ \\
+    \midrule
+Two-site iso ($1.9$\,nm, $2\,\mu$s) & $0.00 / 0.00$ & $0.00$ & $2.485 \pm 0.000\%$ & $-0.638 \pm 0.000\%$ & $-0.183\%$ \\
+Two-site iso ($1.9$\,nm, $2\,\mu$s) & $0.10 / 0.10$ & $2.80$ & $0.541 \pm 0.116\%$ & $0.096 \pm 0.065\%$ & $0.018\%$ \\
+Two-site iso ($1.9$\,nm, $2\,\mu$s) & $0.45 / 0.45$ & $12.61$ & $0.106 \pm 0.066\%$ & $-0.073 \pm 0.038\%$ & $-0.001\%$ \\
+Two-site iso ($1.9$\,nm, $2\,\mu$s) & $1.00 / 1.00$ & $28.02$ & $0.044 \pm 0.043\%$ & $-0.024 \pm 0.024\%$ & $-0.005\%$ \\
+Two-site iso ($2.5$\,nm, $5\,\mu$s) & $0.00 / 0.00$ & $0.00$ & $7.483 \pm 0.000\%$ & $-6.748 \pm 0.000\%$ & $-1.923\%$ \\
+Two-site iso ($2.5$\,nm, $5\,\mu$s) & $0.10 / 0.10$ & $2.80$ & $0.441 \pm 0.302\%$ & $0.336 \pm 0.217\%$ & $0.107\%$ \\
+Two-site iso ($2.5$\,nm, $5\,\mu$s) & $0.45 / 0.45$ & $12.61$ & $0.024 \pm 0.120\%$ & $-0.104 \pm 0.060\%$ & $-0.072\%$ \\
+Two-site iso ($2.5$\,nm, $5\,\mu$s) & $1.00 / 1.00$ & $28.02$ & $0.004 \pm 0.065\%$ & $-0.018 \pm 0.036\%$ & $-0.010\%$ \\
+Asym. G4 ($2.5$\,nm, $5\,\mu$s) & $0.00 / 0.00$ & $0.00$ & $7.483 \pm 0.000\%$ & $-6.748 \pm 0.000\%$ & $-1.923\%$ \\
+Asym. G4 ($2.5$\,nm, $5\,\mu$s) & $0.10 / 0.03$ & $2.80$ & $2.883 \pm 0.293\%$ & $0.700 \pm 0.289\%$ & $-0.039\%$ \\
+Asym. G4 ($2.5$\,nm, $5\,\mu$s) & $0.45 / 0.15$ & $12.61$ & $0.073 \pm 0.219\%$ & $0.161 \pm 0.151\%$ & $0.011\%$ \\
+Asym. G4 ($2.5$\,nm, $5\,\mu$s) & $1.00 / 0.33$ & $28.02$ & $0.023 \pm 0.137\%$ & $-0.040 \pm 0.076\%$ & $-0.026\%$ \\
+Ref--Probe ($1.9$\,nm, $2\,\mu$s) & $0.00 / 0.00$ & $0.00$ & $2.485 \pm 0.000\%$ & $-0.638 \pm 0.000\%$ & $-0.183\%$ \\
+Ref--Probe ($1.9$\,nm, $2\,\mu$s) & $0.10 / 0.00$ & $2.80$ & $2.433 \pm 0.020\%$ & $-0.642 \pm 0.015\%$ & $-0.175\%$ \\
+Ref--Probe ($1.9$\,nm, $2\,\mu$s) & $0.45 / 0.00$ & $12.61$ & $1.648 \pm 0.155\%$ & $-0.189 \pm 0.115\%$ & $-0.057\%$ \\
+Ref--Probe ($1.9$\,nm, $2\,\mu$s) & $1.00 / 0.00$ & $28.02$ & $0.804 \pm 0.249\%$ & $0.795 \pm 0.150\%$ & $0.107\%$ \\
+Ref--Probe ($2.5$\,nm, $5\,\mu$s) & $0.00 / 0.00$ & $0.00$ & $7.483 \pm 0.000\%$ & $-6.748 \pm 0.000\%$ & $-1.923\%$ \\
+Ref--Probe ($2.5$\,nm, $5\,\mu$s) & $0.10 / 0.00$ & $2.80$ & $6.952 \pm 0.134\%$ & $-6.268 \pm 0.105\%$ & $-1.932\%$ \\
+Ref--Probe ($2.5$\,nm, $5\,\mu$s) & $0.45 / 0.00$ & $12.61$ & $3.361 \pm 0.526\%$ & $0.636 \pm 0.489\%$ & $-0.665\%$ \\
+Ref--Probe ($2.5$\,nm, $5\,\mu$s) & $1.00 / 0.00$ & $28.02$ & $4.903 \pm 0.650\%$ & $3.766 \pm 0.453\%$ & $0.797\%$ \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Panel B: G-quadruplex $[\mathrm{FAD^{\bullet-}\text{--}G(N2\text{--}H)^{\bullet}}]$ bath map ($\sigma_1 = 0.45\,\mathrm{mT}$, $\sigma_2 = 0.35\,\mathrm{mT}$, $\chi = 60^\circ$)}} \\
+    Distance $r$ (nm) & $|D|$ (MHz) & $\tau_{\mathrm{rel}}$ ($\mu$s) & $\Delta\Phi_{\mathrm{pol}}$ & $\Delta\Phi_{\mathrm{Pole-SAA}}$ & $\Delta\mu_{\mathrm{SV}}$ (pol. flip) \\
+    \midrule
+$1.6$ & $19.06$ & $0.5$ & $0.161\%$ & $-0.124\%$ & $0.268\%$ \\
+$1.6$ & $19.06$ & $2.0$ & $0.170\%$ & $-0.158\%$ & $0.284\%$ \\
+$1.6$ & $19.06$ & $10.0$ & $0.124\%$ & $-0.142\%$ & $0.207\%$ \\
+$1.6$ & $19.06$ & $25.0$ & $0.107\%$ & $-0.134\%$ & $0.178\%$ \\
+$2.0$ & $9.76$ & $0.5$ & $0.061\%$ & $-0.072\%$ & $0.102\%$ \\
+$2.0$ & $9.76$ & $2.0$ & $0.007\%$ & $-0.063\%$ & $0.012\%$ \\
+$2.0$ & $9.76$ & $10.0$ & $0.086\%$ & $-0.026\%$ & $0.144\%$ \\
+$2.0$ & $9.76$ & $25.0$ & $0.114\%$ & $-0.014\%$ & $0.190\%$ \\
+$2.5$ & $5.00$ & $0.5$ & $0.068\%$ & $-0.117\%$ & $0.114\%$ \\
+$2.5$ & $5.00$ & $2.0$ & $0.058\%$ & $-0.184\%$ & $0.097\%$ \\
+$2.5$ & $5.00$ & $10.0$ & $0.030\%$ & $-0.217\%$ & $0.050\%$ \\
+$2.5$ & $5.00$ & $25.0$ & $0.022\%$ & $-0.223\%$ & $0.036\%$ \\
+$3.0$ & $2.89$ & $0.5$ & $0.093\%$ & $-0.107\%$ & $0.154\%$ \\
+$3.0$ & $2.89$ & $2.0$ & $0.157\%$ & $-0.193\%$ & $0.261\%$ \\
+$3.0$ & $2.89$ & $10.0$ & $0.209\%$ & $-0.265\%$ & $0.347\%$ \\
+$3.0$ & $2.89$ & $25.0$ & $0.222\%$ & $-0.284\%$ & $0.370\%$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Extended wild terrestrial geomagnetic genomics regressions (Panel~A) and \textit{T. arvense} cross-hemisphere descriptive contrast (Panel~B).} All models use IGRF-14 field vectors ($n=1\dots 13$, epoch $2015.0$) and within-group FWL permutations ($N_{\mathrm{perm}}=2{,}000$).}
+  \label{tab:esm_genomics}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \multicolumn{8}{l}{\textit{Panel A: Extended regression specifications across TE classes and geomagnetic predictors}} \\
+    Cohort / outcome / predictor & $n$ & $\rho_{\mathrm{raw}}$ & $\beta_{\mathrm{full}} \pm \mathrm{SE}_{\mathrm{HC3}}$ & $p_{\mathrm{HC3}}$ & $p_{\mathrm{perm}}$ & VIF & $\mathrm{MDE}_{80\%}$ \\
+    \midrule
+\textit{A. thaliana} naive M2 (singleton ins, $|B|$) & 190 & $-0.176$ & $-0.268 \pm 0.078$ & $0.0006$ & $0.0005$ & $2.29$ & $24.4\%$ \\
+\textit{A. thaliana} naive M2 (rare ins, $|B|$) & 190 & $-0.076$ & $-0.146 \pm 0.037$ & $0.0001$ & $0.0005$ & $2.29$ & $11.0\%$ \\
+\textit{A. thaliana} naive M2 (singleton del, $|B|$) & 190 & $-0.141$ & $-0.391 \pm 0.109$ & $0.0003$ & $0.0005$ & $2.29$ & $35.6\%$ \\
+\textit{A. thaliana} naive M2 (singleton ins, $I$) & 190 & $-0.237$ & $-0.448 \pm 0.106$ & $0.0000$ & $0.0005$ & $4.71$ & $34.7\%$ \\
+\textit{A. thaliana} full ctrl (singleton ins, $|B|$) & 190 & $-0.176$ & $-0.171 \pm 0.234$ & $0.4648$ & $0.2579$ & $22.71$ & $92.7\%$ \\
+\textit{A. thaliana} full ctrl (rare ins, $|B|$) & 190 & $-0.076$ & $-0.154 \pm 0.155$ & $0.3189$ & $0.0890$ & $22.71$ & $54.2\%$ \\
+\textit{A. thaliana} full ctrl (singleton del, $|B|$) & 190 & $-0.141$ & $-0.626 \pm 0.353$ & $0.0760$ & $0.0210$ & $22.71$ & $168.4\%$ \\
+\textit{A. thaliana} Mid-Lat $45$--$55^\circ$N (singleton ins, $|B|$) & 134 & $0.121$ & $-0.047 \pm 0.074$ & $0.5281$ & $0.4828$ & $2.67$ & $23.2\%$ \\
+\textit{A. thaliana} Mid-Lat $45$--$55^\circ$N (rare del, $|B|$) & 134 & $0.023$ & $-0.017 \pm 0.065$ & $0.7935$ & $0.8236$ & $2.67$ & $20.1\%$ \\
+\textit{T. arvense} global (singleton TIPs, $|B|$) & 278 & $0.047$ & $-0.032 \pm 0.365$ & $0.9297$ & $0.3758$ & $2.37$ & $177.7\%$ \\
+\textit{T. arvense} global (rare TIPs, $|B|$) & 278 & $0.224$ & $-0.005 \pm 0.073$ & $0.9415$ & $0.7706$ & $2.37$ & $22.5\%$ \\
+\textit{T. arvense} global (retro singletons, $|B|$) & 278 & $-0.038$ & $-0.042 \pm 0.362$ & $0.9067$ & $0.2429$ & $2.37$ & $175.5\%$ \\
+\textit{T. arvense} global (DNA-TE singletons, $|B|$) & 278 & $0.395$ & $+0.089 \pm 0.235$ & $0.7060$ & $0.1004$ & $2.37$ & $93.2\%$ \\
+\textit{T. arvense} global (singleton TIPs, $B_z$) & 278 & $0.157$ & $-0.033 \pm 0.592$ & $0.9553$ & $0.2844$ & $1.82$ & $425.3\%$ \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{8pt}
+  \resizebox{0.85\textwidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \multicolumn{6}{l}{\textit{Panel B: \textit{T. arvense} Southern Hemisphere (Chile \texttt{TA\_US\_Ames30933\_S24}) vs North America ($n_{\mathrm{south}}=1$; descriptive only)}} \\
+    Metric & $n_{\mathrm{south}}$ & $n_{\mathrm{north}}$ & South value & North median & North mean \\
+    \midrule
+\texttt{B\_tot\_uT} & 1 & 22 & $31.02$ & $53.89$ & $54.03$ \\
+\texttt{B\_z\_uT} & 1 & 22 & $-23.37$ & $50.35$ & $50.53$ \\
+\texttt{singleton\_tips} & 1 & 22 & $25.00$ & $17.50$ & $18.55$ \\
+\texttt{rare\_tips} & 1 & 22 & $63.00$ & $64.50$ & $66.27$ \\
+\texttt{retro\_singleton} & 1 & 22 & $25.00$ & $15.00$ & $16.18$ \\
+\texttt{dna\_singleton} & 1 & 22 & $0.00$ & $2.00$ & $2.36$ \\
+\texttt{common\_tips} & 1 & 22 & $167.00$ & $131.00$ & $134.91$ \\
+\texttt{median\_cov} & 1 & 22 & $13.00$ & $16.00$ & $16.00$ \\
+\texttt{Altitude} & 1 & 22 & $38.00$ & $408.00$ & $833.59$ \\
+\texttt{abs\_lat} & 1 & 22 & $51.73$ & $41.90$ & $43.32$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Photochemical NanoSeq UV-B/UV-C duplex spectrum (Panel~A) and complete Monroe \textit{et al.} $27{,}206$-locus epigenomic mutation-bias audit (Panel~B).}}
+  \label{tab:esm_funnels}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \multicolumn{8}{l}{\textit{Panel A: \textit{A. thaliana} NanoSeq nuclear duplex calls ($\mathrm{avg\_mq} \ge 40$; vstrict $\mathrm{avg\_mq} \ge 50$ yields $0$ calls)}} \\
+    Sample & Raw rows & Nuclear SNVs & INS / DEL & Indel/SNV & $\mathrm{C>T}$ (\%) & $\mathrm{C>A}$ (\%) & vstrict SNVs \\
+    \midrule
+\texttt{UVB\_1} & $1{,}152{,}043$ & $234$ & $0 / 12$ & $0.051$ & $62.39\%$ & $5.56\%$ & $0$ \\
+\texttt{UVC\_01} & $1{,}043{,}882$ & $139$ & $1 / 4$ & $0.036$ & $53.96\%$ & $4.32\%$ & $0$ \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{8pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    \multicolumn{8}{l}{\textit{Panel B: Monroe \textit{et al.} ($N=27{,}206$ loci) chromatin-mark and sequence-feature Spearman correlations with de novo mutation rates}} \\
+    Feature & Biological role & $\rho_{\mathrm{SNV}}$ & $p_{\mathrm{SNV}}$ & $\rho_{\mathrm{InDel}}$ & $p_{\mathrm{InDel}}$ & $Q_4/Q_1$ SNV & $Q_4/Q_1$ InDel \\
+    \midrule
+H3K4me1 & LSD1/KDM1A direct demethylase substrate (active gene body) & $-0.147$ & $1.53 \times 10^{-131}$ & $-0.031$ & $2.37 \times 10^{-7}$ & $0.057$ & $0.114$ \\
+H3K4me2 & LSD1/KDM1A direct demethylase substrate & $-0.112$ & $3.57 \times 10^{-77}$ & $-0.061$ & $3.32 \times 10^{-24}$ & $0.249$ & $0.353$ \\
+H3K4me3 & Promoter active mark & $-0.145$ & $2.50 \times 10^{-127}$ & $-0.084$ & $8.60 \times 10^{-44}$ & $0.242$ & $0.247$ \\
+H3K9me1 & Heterochromatic / LSD1 co-regulated mark & $+0.043$ & $9.52 \times 10^{-13}$ & $+0.037$ & $1.14 \times 10^{-9}$ & $1.592$ & $2.048$ \\
+H3K9me2 & Constitutive heterochromatin / TE silencing mark & $+0.066$ & $6.65 \times 10^{-28}$ & $+0.084$ & $5.97 \times 10^{-44}$ & $0.642$ & $1.319$ \\
+H3K27me1 & Heterochromatin / replication-coupled mark & $+0.019$ & $0.0015$ & $+0.033$ & $3.58 \times 10^{-8}$ & $0.504$ & $0.970$ \\
+GC\_content\_pct & G-quadruplex / guanine oxidation propensity & $-0.070$ & $3.94 \times 10^{-31}$ & $-0.086$ & $3.02 \times 10^{-46}$ & $0.478$ & $0.454$ \\
+atac\_pct & Chromatin accessibility (ATAC-seq) & $+0.005$ & $0.4288$ & $-0.019$ & $0.0014$ & $1.042$ & $1.005$ \\
+CG\_pct & CpG methylation / deamination substrate & $-0.008$ & $0.1820$ & $+0.037$ & $6.23 \times 10^{-10}$ & $0.368$ & $0.610$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

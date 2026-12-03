@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+scratch/
+data/external/*
+!data/external/igrf14coeffs.txt
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc

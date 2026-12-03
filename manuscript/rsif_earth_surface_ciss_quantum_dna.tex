@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+% unsrtnat sets a DOI as plain text; this makes it a link to its resolver.
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% Standard Dirac notation macros compatible with pdflatex
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Phase boundaries for astrodynamic chirality-induced spin selectivity in Earth-surface DNA mutagenesis: open-quantum models and genomic tests}}
+
+\author{
+  Nahuel Aquiles Garcia\textsuperscript{1,2,*}\\[4pt]
+  \small\textsuperscript{1}Independent Researcher, GECORP, Av. Juan Manuel de Rosas 899, San Miguel del Monte, Buenos Aires, Argentina\\
+  \small\textsuperscript{2}Department of Clinical Biochemistry, Aalborg University Hospital, Aalborg, Denmark\\
+  \small\textsuperscript{*}Author for correspondence (\texttt{gecorpinfo@gmail.com}); ORCID: to be provided upon submission.
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Journal target:} \textit{Journal of the Royal Society Interface} (Research Article)\\[2pt]
+\noindent\textbf{Subject categories:} Biophysics, Quantum Biology, Computational Genomics\\[2pt]
+\noindent\textbf{Keywords:} chirality-induced spin selectivity; open quantum systems; radical-pair mechanism; geomagnetic modulation; non-coding DNA mutagenesis
+
+\begin{abstract}
+Can Earth's rotating, reversing geomagnetic field influence DNA mutation rates at the surface without violating warm, wet cellular thermodynamics? Using exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) open-quantum master equations at $T = 310.15\,\mathrm{K}$---a conservative warm-blooded upper-temperature bound also bracketing ambient-temperature plants, ectotherms, and microbes ($288$--$298\,\mathrm{K}$)---I map the physical phase boundaries for DNA-tethered flavin radical pairs incorporating chirality-induced spin selectivity (CISS) and quantum Zeno gating. Strictly orthogonal to bulk ionizing radiation, which is swamped at sea level by endogenous $^{40}\mathrm{K}$ $\beta$-decay ($1.44 \times 10^{-3}$ clustered double-strand breaks cell$^{-1}$ yr$^{-1}$), CISS coherence breaks magnetic-field inversion symmetry ($\mathbf{B} \to -\mathbf{B}$), yielding up to $9.73\%$ single-nucleus polarity contrast and $1.75\%$ diurnal vector-sweep modulation in oriented photolyase ensembles while ruling out quiet space-weather fluctuations ($<0.07\%$). Multi-nucleus Overhauser baths ($N=256$) and chromatin LSD1/KDM1A establish a sharp three-condition selection principle: isotropic two-site baths and aqueous superoxide collapse sensitivity ($<0.11\%$), whereas single-site Reference--Probe partners rescue $1.65\%$--$4.90\%$ contrast. Open-data regressions across $191$ \textit{Arabidopsis thaliana} and $278$ \textit{Thlaspi arvense} accessions are null after biogeographic control ($\mathrm{MDE}_{80\%} = 23\%$--$178\%$), pointing directly to powered Helmholtz-inversion duplex-sequencing experiments.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Living genomes on Earth's surface evolve inside a continuous, time-varying geophysical and heliospheric environment shaped by Earth's axial rotation, orbital motion, geomagnetic inclination and polarity structure, and solar--heliospheric wind cycles~\citep{cliver2000,svalgaard2002,lockwood2020,amenomori2005,globus2020}. Recent theoretical work has raised the question of whether quantum-level DNA dynamics or astrodynamic temporal structure could leave a physical imprint on genomic instability and evolutionary trajectories~\citep{garcia2026plosone,siebert2023}. Yet moving from conceptual conjecture to a rigorous, falsifiable biophysical theory on Earth's surface requires confronting three severe quantitative barriers simultaneously rather than sidestepping them:
+
+\begin{enumerate}
+  \item \textbf{Pillar 1 (Astrodynamic temporal and directional encoding):} The driving geophysical or cosmic signal must encode explicit temporal flow, vector orientation, magnetic polarity, or periodic phase structure---such as Earth's diurnal rotation sweep, latitudinal geomagnetic inclination gradients, paleomagnetic polarity reversals, or Bartels $27$-day and Russell--McPherron semiannual heliospheric modulations~\citep{cliver2000,svalgaard2002,lockwood2020}---rather than reducing astrodynamics to a static scalar dose tally.
+  \item \textbf{Pillar 2 (Strictly Earth-surface living systems):} The physical coupling must act on living organisms on Earth's surface without retreating to orbital spaceflight or high-LET particle accelerators. At sea level, ionizing cosmic-ray tracks are quantitatively swamped by endogenous $^{40}\mathrm{K}$ $\beta$-decay, which imposes a physiological ionizing floor of $1.438 \times 10^{-3}$ clustered double-strand breaks (DSBs) cell$^{-1}$ yr$^{-1}$, as corroborated by subterranean low-radiation biological studies~\citep{lampe2017,morciano2018,esposito2020,porrazzo2022}. Any viable Earth-surface mechanism must therefore operate through a non-ionizing channel strictly orthogonal to bulk ionizing dose.
+  \item \textbf{Pillar 3 (DNA and chromatin as an open quantum system):} In warm, wet cellular environments---benchmarked conservatively at mammalian physiological temperature $T = 310.15\,\mathrm{K}$ ($37^\circ\mathrm{C}$, $k_{\mathrm{B}}T = 26.73\,\mathrm{meV}$), which also bounds ambient-temperature plants, ectotherms, and microbes operating at $288$--$298\,\mathrm{K}$ ($15$--$25^\circ\mathrm{C}$, $k_{\mathrm{B}}T = 24.8$--$25.7\,\mathrm{meV}$)---closed-shell B-DNA possesses a singlet--triplet gap $\ge 3.47\,\mathrm{eV}$, electrostatic screening occurs over a Debye length of $\sim 0.77\,\mathrm{nm}$, and bulk water rotational relaxation occurs on an $\sim 8.2\,\mathrm{ps}$ timescale. Consequently, any viable quantum mechanism must survive explicit non-equilibrium open-quantum dissipation, electron-spin relaxation, and nuclear hyperfine dephasing~\citep{hore2016,kattnig2016,kattnig2017jpcb,kattnig2017sr,player2019,babcock2020,denton2024,smith2025,ramsay2023,wiltschko2019,wong2021,zadehhaghighi2022}.
+\end{enumerate}
+
+The radical-pair mechanism (RPM) provides an established non-ionizing physical bridge between weak Earth-strength magnetic fields ($B_0 \approx 25$--$65\,\mu\mathrm{T}$, electron Larmor frequency $f_{\mathrm{L}} = 1.401\,\mathrm{MHz}$, Larmor period $T_{\mathrm{L}} = 713.65\,\mathrm{ns}$ at $50\,\mu\mathrm{T}$) and chemical reaction yields, even though the Zeeman energy ($\sim 2.9\,\mathrm{neV}$) sits seven orders of magnitude below $k_{\mathrm{B}}T$~\citep{hore2016,wiltschko2019,zadehhaghighi2022}. Standard singlet-born radical pairs obey exact magnetic-field inversion symmetry ($\Phi_b(\mathbf{B}) = \Phi_b(-\mathbf{B})$), restricting them to an inclination-only compass. Recent open-quantum theory and experiments, however, demonstrate that chirality-induced spin selectivity (CISS) during electron transfer through chiral biomolecules---paired with asymmetric spin-selective recombination (quantum Zeno gating)---generates coherent singlet--triplet mixing that breaks $\mathbf{B} \to -\mathbf{B}$ parity symmetry and amplifies weak-field anisotropy~\citep{luo2021,fay2023,eckvahl2023,bloom2024,foo2025,gwynn2026}.
+
+On Earth's surface, three concrete DNA- and chromatin-coupled radical-pair platforms merit rigorous physical auditing: (i) blue-light/UV-B-driven flavoprotein DNA photolyases and cryptochromes repairing cyclobutane pyrimidine dimers (CPDs)~\citep{liedvogel2007,leberecht2021,kominis2024}, coupled in mammals and plants to circadian nucleotide excision repair (NER) gating via XPA~\citep{kang2009,kang2010pnas,kang2010nar,gaddameedhi2020}; (ii) DNA $\pi$-stack hole migration and G-quadruplex (G4) guanine radical cation/neutral radical traps ($\mathrm{G}^{\bullet+}$ / $\mathrm{G(N2\text{--}H)^{\bullet}}$)~\citep{zwang2018,capobianco2016,peluso2019,balanikas2019,banyasz2019,balanikas2021ijms,balanikas2021php,chatgilialoglu2021,chatgilialoglu2024}, alongside proton-coupled electron/proton transfer (PCPT)~\citep{slocombe2022,trasvina2024}; and (iii) chromatin-tethered flavin-dependent histone demethylase LSD1/KDM1A, which catalyses oxidative H3K4me1/me2 demethylation via a reduced flavin--dioxygen/superoxide cycle directly adjacent to nucleosomal DNA~\citep{mosammaparast2013,duquette2018,wojtala2019,zhang2023,gravell2025}.
+
+Crucially, evaluating mutational consequences requires tracking all five DNA alteration classes---single-nucleotide variants (SNVs), small and large insertions/deletions (indels), tandem and segmental duplications, structural rearrangements, and viral/non-viral retrotranspositions---with priority on non-coding genomic compartments (distal intergenic deserts $>50\,\mathrm{kb}$ from genes, constitutive heterochromatin, retrotransposons LINE-1/Alu/SVA/HERV/LTR, and HARs/HAQERs) where chromatin topology and replication-fork stress govern mutability~\citep{aiden2009,keough2022,monroe2022,quiroz2022,raju2023,pan2023,willing2016,abascal2021,bae2023}. Throughout this study, I enforce strict scale separation between sub-cellular mutation supply ($\mu$) and population-genetic fixation ($N_{\mathrm{eff}}, s_{\mathrm{eff}}$), apply \textit{a priori} falsification criteria, and restrict empirical audits exclusively to open public terrestrial datasets~\citep{stuart2016,contreras2023,meyer2025,monroe2022,igrf14_zenodo,stuart2016_zenodo,clauw2022_zenodo,contreras2023_zenodo,meyer2025_zenodo,monroe2022_github}.
+
+\textbf{Plain-language overview.} In practical terms, this paper asks a simple question with broad biological stakes: \textit{can Earth's weak magnetic field and daily rotation measurably nudge DNA repair and mutation rates in surface life, or does cellular thermal noise erase every magnetic effect?} The answer developed below is neither ``anything goes'' nor ``strictly impossible,'' but a sharp physical map. Everyday solar-wind ripples, ordinary radiation tracks, and fast-relaxing iron--sulfur or free-superoxide reactions are mathematically ruled out. Yet inside a narrow molecular corridor---where chiral DNA--protein electron transfer separates two spins by $1.0$--$4.4\,\mathrm{nm}$ for at least $\sim 1\,\mu\mathrm{s}$, the cells are partially aligned, and one partner carries minimal nuclear magnetic noise---Earth's magnetic polarity and daily rotation can shift repair yields by a few percent, amplifying roughly twofold in non-coding deletions, rearrangements, and mobile-element jumps. Existing wild plant genomes turn out to be too noisy and biogeographically confounded to detect a $1\%$--$4\%$ shift, which points directly to a decisive, straightforward laboratory test using reversed Helmholtz coils and modern duplex DNA sequencing. Complete mathematical proofs and supplementary tables are provided in the Electronic Supplementary Material (ESM), and all reproducible code and data are archived openly on GitHub~\citep{garcia2026_github}.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Open-quantum CISS--GKSL master equation and kill-switch audit}
+\label{sec:methods_gksl}
+
+I model a chromatin- or DNA-tethered radical pair $(A^{\bullet}, B^{\bullet})$ coupled to $M$ spin-$1$ $^{14}\mathrm{N}$ nuclear spins in Hilbert space $\mathcal{H} = \mathcal{H}_{e1} \otimes \mathcal{H}_{e2} \otimes \bigotimes_{j=1}^{M} \mathcal{H}_{n,j}$ ($\dim \mathcal{H} = 12$ for $M=1$; $\dim \mathcal{H} = 36$ for $M=2$). Full Kronecker matrix constructions and Liouville-space proofs are given in ESM Section~S1. In angular-frequency units ($\mathrm{rad}\,\mu\mathrm{s}^{-1}$), the coherent spin Hamiltonian at magnetic field vector $\mathbf{B} = B_0 (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ is
+\begin{equation}
+  \begin{aligned}
+    H(\mathbf{B}) &= \gamma_e \mathbf{B} \cdot (\mathbf{S}_1 + \mathbf{S}_2)
+    + \sum_{j=1}^{M} \mathbf{S}_{k(j)} \cdot \mathbf{A}_j \cdot \mathbf{I}_j
+    - 2\pi J\!\left(2\mathbf{S}_1 \cdot \mathbf{S}_2 + \tfrac{1}{2}\mathbb{I}\right) \\
+    &\quad + \frac{2}{3} D_{\mathrm{rad}}(r)\!\left[\mathbf{S}_1 \cdot \mathbf{S}_2 - 3(\mathbf{S}_1 \cdot \hat{\mathbf{u}})(\mathbf{S}_2 \cdot \hat{\mathbf{u}})\right],
+  \end{aligned}
+  \label{eq:hamiltonian}
+\end{equation}
+where $\gamma_e = 0.176085963\,\mathrm{rad}\,\mu\mathrm{s}^{-1}\,\mu\mathrm{T}^{-1}$ is the electron gyromagnetic ratio, $\mathbf{A}_j$ is the hyperfine tensor of nucleus $j$ attached to electron $k(j) \in \{1, 2\}$, $J = 0\,\mathrm{MHz}$ is the baseline exchange coupling at the reference donor--acceptor separation $r_{\mathrm{ref}} = 1.90\,\mathrm{nm}$ (corresponding to photolyase/cryptochrome flavin--tryptophan geometry~\citep{hore2016,babcock2020,gravell2025}), and $\hat{\mathbf{u}}$ is the inter-radical unit vector along the chiral axis. The spectroscopic point-dipole coupling parameter (equal to the zero-field $\ket{T_0}$--$\ket{T_\pm}$ triplet splitting; ESM Section~S1.2) is
+\begin{equation}
+  |D(r)| = \frac{3}{2}\,\frac{\mu_0 (g_e \mu_{\mathrm{B}})^2}{4\pi h r^3}
+  = \frac{78.0615\,\mathrm{MHz\,nm}^3}{r^3},
+  \qquad
+  D_{\mathrm{rad}}(r) = 2\pi |D(r)|,
+  \label{eq:dipolar}
+\end{equation}
+yielding $|D(1.90\,\mathrm{nm})| = 11.381\,\mathrm{MHz}$ ($|D|/f_{\mathrm{L}} = 8.12$ at $B_0 = 50\,\mu\mathrm{T}$). To map the exact boundary between short-range dipolar locking and long-range cytoplasmic antioxidant ROS screening ($r_{\mathrm{crit}} = 4.39\,\mathrm{nm}$), I sweep $r \in [0.394, 4.390]\,\mathrm{nm}$.
+
+Time evolution of the density operator $\rho(t)$ obeys the trace-preserving Luo--Hore CISS--Haberkorn--GKSL master equation~\citep{luo2021,fay2023,smith2025,gwynn2026}:
+\begin{equation}
+  \frac{\mathrm{d}\rho}{\mathrm{d}t} = \mathcal{L}(\mathbf{B})\rho
+  = -\mathrm{i}[H(\mathbf{B}), \rho]
+  - \frac{k_b}{2}\{P_{\mathrm{rec}}(\chi), \rho\} - k_f \rho
+  + \mathcal{D}_{\mathrm{rel}}(\rho),
+  \label{eq:gksl}
+\end{equation}
+where $k_b$ is the spin-selective back-transfer (recombination/Zeno-gating) rate acting through the reverse-chirality projector $P_{\mathrm{rec}}(\chi) = P_{\mathrm{init}}(-\chi) \otimes \mathbb{I}_I$, $k_f$ is the spin-independent forward escape rate (baseline $k_b = 1.0\,\mu\mathrm{s}^{-1}$, $k_f = 0.5\,\mu\mathrm{s}^{-1}$; CISS--Zeno $k_b = 20\,\mu\mathrm{s}^{-1}$; CISS-optimized and multi-nucleus benchmarks $k_b = 50\,\mu\mathrm{s}^{-1}$, $k_f = 0.5\,\mu\mathrm{s}^{-1}$), and $\mathcal{D}_{\mathrm{rel}}(\rho)$ encodes local uncorrelated random-field spin relaxation with $T_1 = T_2 = \tau_{\mathrm{rel},\alpha}$ on radicals $\alpha \in \{1, 2\}$ (proof in ESM Section~S1.3):
+\begin{equation}
+  \mathcal{D}_{\mathrm{rel}}(\rho) = \sum_{\alpha=1}^{2} \frac{1}{4\tau_{\mathrm{rel},\alpha}}
+  \sum_{q \in \{x,y,z\}} \left( \sigma_{\alpha,q}\rho \sigma_{\alpha,q} - \rho \right)
+  = \sum_{\alpha=1}^{2} \frac{1}{\tau_{\mathrm{rel},\alpha}}
+  \sum_{q \in \{x,y,z\}} \left( S_{\alpha,q}\rho S_{\alpha,q} - \tfrac{1}{4}\rho \right).
+  \label{eq:dissipator}
+\end{equation}
+Chirality-induced spin selectivity during charge separation through the chiral DNA/protein bridge prepares an initial CISS-coherent density matrix parameterized by chiral angle $\chi \in [0^\circ, 90^\circ]$~\citep{luo2021,fay2023}:
+\begin{equation}
+  \rho_0(\chi) = \frac{1}{Z_I} \left( P_{\mathrm{init}}(\chi) \otimes \mathbb{I}_I \right),
+  \quad
+  P_{\mathrm{init}}(\chi) = \ket{\psi_{\mathrm{CISS}}(\chi)}\bra{\psi_{\mathrm{CISS}}(\chi)},
+  \quad
+  \ket{\psi_{\mathrm{CISS}}(\chi)} = \cos\!\left(\frac{\chi}{2}\right)\ket{S} + \sin\!\left(\frac{\chi}{2}\right)\ket{T_0},
+  \label{eq:ciss_state}
+\end{equation}
+where $Z_I = \prod_{j=1}^{M} (2I_j + 1)$ normalizes the maximally mixed thermal nuclear spin state. Because the spin Hamiltonian $H(\mathbf{B})$ itself does not depend on temperature $T$ and thermal energy ($k_{\mathrm{B}}T = 26.73\,\mathrm{meV}$ at $310.15\,\mathrm{K}$ vs $25.26\,\mathrm{meV}$ at $293.15\,\mathrm{K}$) exceeds nuclear Zeeman energies by $>10^8$ across all biological temperatures, temperature enters open-quantum radical-pair viability strictly through the spin-relaxation time $\tau_{\mathrm{rel}}(T)$ and kinetic rates. Evaluating the phase boundaries at $T = 310.15\,\mathrm{K}$ ($37^\circ\mathrm{C}$) therefore provides a conservative warm-blooded upper-temperature stress test: ambient-temperature plants, ectotherms, and environmental microbes ($15$--$25^\circ\mathrm{C}$) experience equal or slightly slower thermal spin relaxation and thus lie on the same or slightly more favourable side of every boundary mapped below.
+
+To isolate genuine quantum coherence ($\ket{S}\bra{T_0} + \ket{T_0}\bra{S}$) from classical spin polarization, I run an explicit incoherent-polarization-only control retaining diagonal populations while zeroing off-diagonal $\ket{S}\bra{T_0}$ coherences. I also verify non-collinear hyperfine--dipolar geometry across tilt angles $\beta_{\mathrm{hf}} \in \{0^\circ, 15^\circ, 35^\circ, 54.7^\circ, 75^\circ, 90^\circ\}$ (ESM Table~S1). Because $\mathcal{L}(\mathbf{B})$ is strictly dissipative, the exact time-integrated recombination ($\Phi_b$) and forward escape ($\Phi_f$) yields are obtained without time-discretization error by solving the sparse linear Liouvillian system:
+\begin{equation}
+  \Phi_b(\mathbf{B}) = k_b \operatorname{Tr}\!\left[ P_{\mathrm{rec}}(\chi) \left(-\mathcal{L}(\mathbf{B})\right)^{-1} \rho_0(\chi) \right],
+  \qquad
+  \Phi_f(\mathbf{B}) = k_f \operatorname{Tr}\!\left[ \left(-\mathcal{L}(\mathbf{B})\right)^{-1} \rho_0(\chi) \right],
+  \qquad
+  \Phi_b + \Phi_f = 1.
+  \label{eq:yield}
+\end{equation}
+Probability conservation satisfies $\max |\Phi_b + \Phi_f - 1| \le 4.93 \times 10^{-14}$ across all dipolar and multi-nucleus sweeps ($\le 3.35 \times 10^{-14}$ in all multi-nucleus/Overhauser/LSD1 runs, and $\le 2.25 \times 10^{-11}$ even at the ultra-stiff $10\,\mathrm{ps}$ $[4\mathrm{Fe}\text{--}4\mathrm{S}]$ relaxation extreme). At fixed field magnitude $B_0 = 50\,\mu\mathrm{T}$, magnetic-polarity inversion contrast (odd-parity signal) is defined as $\Delta\Phi_{\mathrm{pol}} = [\Phi_b(+\mathbf{B}) - \Phi_b(-\mathbf{B})]/\bar{\Phi}_b$ and directional anisotropy across polar angles $\theta \in [0, \pi]$ as $\Delta\Phi_{\mathrm{aniso}} = (\Phi_{\max} - \Phi_{\min})/\bar{\Phi}_b$. For the geographic South Atlantic Anomaly (SAA) versus high-latitude Pole contrast, the single-nucleus astrodynamic phase-boundary audit (\texttt{R6}) compares SAA ($B = 25\,\mu\mathrm{T}, \theta = 20^\circ$) against Pole ($B = 65\,\mu\mathrm{T}, \theta = 75^\circ$), whereas the multi-nucleus, Overhauser-bath, and chromatin LSD1 benchmarks compare SAA ($B = 23\,\mu\mathrm{T}, \theta = 50^\circ$) against Pole ($B = 65\,\mu\mathrm{T}, \theta = 5^\circ$) and Equator ($B = 35\,\mu\mathrm{T}, \theta = 90^\circ$), as detailed in ESM Section~S2.1.
+
+\subsection{Multi-nucleus exact, Overhauser spin-bath, and chromatin LSD1 models}
+\label{sec:methods_multinuc}
+
+Single-nucleus models can overestimate radical-pair magnetic sensitivity~\citep{player2019,babcock2020,smith2025}. I therefore stress-test the CISS--GKSL mechanism along three orthogonal axes (exact tensor values and Euler angles in ESM Section~S1.2):
+\begin{enumerate}
+  \item \textbf{Exact two-nucleus $^{14}\mathrm{N}$ benchmarks ($\dim\mathcal{H}=36$):} I compare single-nucleus flavin (\texttt{1N\_FAD\_N5}, $A_{zz}=1.75\,\mathrm{mT}$) against exact two-nucleus systems representing (a) flavin N5+N10 on radical 1 (\texttt{2N\_FAD\_N5\_N10}, $A_{zz,2}=0.605\,\mathrm{mT}$, $r=1.9\,\mathrm{nm}, \tau_{\mathrm{rel}}=2\,\mu\mathrm{s}$), (b) flavin N5 + tryptophan N1 on radical 2 (\texttt{2N\_FAD\_N5\_Trp\_N1}, $A_{zz,2}=1.08\,\mathrm{mT}$, $r=1.9\,\mathrm{nm}, \tau_{\mathrm{rel}}=2\,\mu\mathrm{s}$), and (c) flavin N5 + G-quadruplex neutral guanine radical N2 on radical 2 (\texttt{2N\_FAD\_N5\_G4\_N2}, $A_{zz,2}=1.30\,\mathrm{mT}$, $r=2.0\,\mathrm{nm}, \tau_{\mathrm{rel}}=5$ and $20\,\mu\mathrm{s}$).
+  \item \textbf{Antithetic semiclassical Overhauser spin-bath ensembles ($N=256$):} Beyond the dominant quantized $^{14}\mathrm{N}$ core, unresolved proton and nitrogen nuclei on radicals 1 and 2 contribute quasi-static local Gaussian Overhauser fields $\mathbf{B}_{\mathrm{ov},1} \sim \mathcal{N}(\mathbf{0}, \sigma_1^2 \mathbf{I}_3)$ and $\mathbf{B}_{\mathrm{ov},2} \sim \mathcal{N}(\mathbf{0}, \sigma_2^2 \mathbf{I}_3)$~\citep{kattnig2016,babcock2020}. Using $N=256$ variance-reduced antithetic draws (fixed random seed \texttt{20261203}) across $\sigma_1 \in [0, 1.00]\,\mathrm{mT}$ (up to $28.02\,\mathrm{MHz}$, spanning the biological flavin/tryptophan hyperfine scale $\sigma_1 \approx 0.45\,\mathrm{mT} = 12.61\,\mathrm{MHz}$), I compare three bath architectures at $r=1.9\,\mathrm{nm}$ ($\tau_{\mathrm{rel}}=2\,\mu\mathrm{s}$) and $r=2.5\,\mathrm{nm}$ ($\tau_{\mathrm{rel}}=5\,\mu\mathrm{s}$): \texttt{TwoSite\_Iso} ($\sigma_2 = \sigma_1$), \texttt{Asym\_G4} ($\sigma_2 = 0.33\,\sigma_1$), and \texttt{RefProbe\_OneSite} ($\sigma_2 = 0$, a hyperfine-silent reference partner).
+  \item \textbf{Chromatin LSD1/KDM1A asymmetric relaxation sweep ($r=2.0\,\mathrm{nm}$):} To test dark chromatin flavoproteins independent of blue-light photolyase, I evaluate the LSD1 flavin--superoxide pair $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ by holding $\tau_{\mathrm{rel},1} = 2\,\mu\mathrm{s}$ on the flavin radical while sweeping the superoxide partner's spin relaxation across $\tau_{\mathrm{rel},2} \in [1\,\mathrm{ns}, 2\,\mu\mathrm{s}]$~\citep{kattnig2017jpcb,player2019,gravell2025}, contrasted against symmetric organic chromatin flavin radical pairs ($\tau_{\mathrm{rel},1} = \tau_{\mathrm{rel},2} \in [0.5, 10]\,\mu\mathrm{s}$).
+\end{enumerate}
+
+\subsection{Astrodynamic forcing, multi-class lesion routing, and statistical power}
+\label{sec:methods_astro}
+
+To ground Earth-surface astrodynamic forcing in real geomagnetic observations (Pillar~1), I analyse $1{,}461$ daily records ($2021$--$2024$) from the NASA/GSFC OMNI2 archive, extracting Bartels solar-rotation ($28.10\,\mathrm{d}$) and Russell--McPherron semiannual ($182.6\,\mathrm{d}$) spectral peaks alongside the extreme May 2024 G5 (Gannon) storm peak (DOY~132, calibrated to the observed $\Delta B = -412.0\,\mathrm{nT}$, inclination shift $\Delta I = -7.1\,\mathrm{mrad}$; ESM Section~S2.1). I evaluate eight surface regimes (\texttt{R1}--\texttt{R8}): quiet diurnal $S_q$ ($50\,\mathrm{nT}$), OMNI2 Bartels/semiannual RMS, May 2024 G5 storm, Carrington-class storm ($-2000\,\mathrm{nT}$), anchored diurnal rotation/phototropic vector sweep ($\theta = 25^\circ \to 85^\circ$ in $50\,\mu\mathrm{T}$), geographic SAA-versus-Pole gradient, magnetic polarity inversion ($+50\,\mu\mathrm{T}$ vs $-50\,\mu\mathrm{T}$), and hypomagnetic shielding ($50\,\mu\mathrm{T}$ vs $<0.1\,\mu\mathrm{T}$).
+
+To map spin-yield shifts $\Delta\Phi/\Phi$ onto DNA mutagenesis across all five alteration classes without invoking ionizing tracks (Pillar~2), I solve the periodic diurnal photolesion kinetic ordinary differential equation $\dot{U} = R_{\mathrm{UV}}(t) - [k_{\mathrm{PHR}}(t) + k_{\mathrm{NER}}(t)]U(t)$ to periodic steady state (ESM Section~S2.2) and couple the unrepaired lesion burden $U(t)$ to S-phase replication and repair routing~\citep{kang2009,kang2010pnas,gaddameedhi2020,balanikas2021ijms,chatgilialoglu2024}: SNVs ($\mathrm{C>T}$, $\mathrm{CC>TT}$, $\mathrm{G>T}$) scale linearly with persistent lesion burden ($\propto U^1$, surface photolyase elasticity $e_{\mathrm{lin}} = 0.809$), whereas replication-fork-collapse indels (c-NHEJ ID8 / MMEJ ID6), tandem/segmental duplications (MMBIR/FoSTeS), intra-TAD structural rearrangements~\citep{aiden2009}, and DNA-damage-response (DDR) chromatin-decompaction/nick-primed retrotranspositions (LINE-1, Alu, SVA, LTR/Ty/Copia) scale superlinearly/quadratically ($\propto U^2$, elasticity $e_{\mathrm{quad}} = 1.665$; ESM Table~S2). I also model human photolyase-null circadian XPA NER oscillation~\citep{kang2009,kang2010pnas,gaddameedhi2020}, verify isotropic rotational tumbling cancellation by exact spherical averaging, and compute the minimum cellular alignment fraction $f_{\mathrm{align}}$ needed to retain a $1\%$ structural-variant polarity signal. For each regime, the required mutational event count for $80\%$ power at $\alpha = 0.01$ follows the two-sample Poisson approximation $N_{80\%} = Z_{\mathrm{const}} / (\Delta\mu/\mu)^2$ with $Z_{\mathrm{const}} = 2(z_{0.995} + z_{0.80})^2 = 23.357$ (ESM Section~S2.3).
+
+\subsection{Open-data terrestrial genomics and geomagnetic confounder audit}
+\label{sec:methods_genomics}
+
+I test whether geographic geomagnetic intensity $|B|$ or vertical polarity $B_z$ predicts non-coding transposable-element (TE) mobilization or mutational bias in open public Earth-surface cohorts, strictly excluding controlled-access repositories (PCAWG/ICGC BAMs, dbGaP, EGA, UK Biobank). Geomagnetic field vectors $(|B|, I, B_z)$ at each sampling coordinate were computed directly from the official IAGA IGRF-14 spherical harmonic model ($n=1\dots 13$, WGS84 ellipsoid, epoch $2015.0$)~\citep{igrf14_zenodo}. Four open public datasets were audited (full regression specifications in ESM Section~S3):
+\begin{enumerate}
+  \item \textbf{\textit{Arabidopsis thaliana} 1001 Genomes / TEPID ($n=191$ matched; $n=190$ with complete bioclimatic covariates):} Singleton, rare, young, and common TE insertion and deletion polymorphisms across latitudes $15.11^\circ$--$60.20^\circ\mathrm{N}$ and $|B| = 32.46$--$58.42\,\mu\mathrm{T}$~\citep{stuart2016,stuart2016_zenodo,clauw2022_zenodo}. One UK accession (\texttt{Ragl-1}, ecotype ID \texttt{7314}, $54.35^\circ\mathrm{N}, -3.42^\circ\mathrm{E}$) lacks WorldClim rasters, leaving $n=190$ in climate-adjusted regressions.
+  \item \textbf{\textit{Thlaspi arvense} global wild accessions ($n=278$):} Singleton, rare, retrotransposon, and DNA-transposon TE insertion polymorphisms spanning $-51.73^\circ\mathrm{S}$ to $61.60^\circ\mathrm{N}$ and $|B| = 31.02$--$56.91\,\mu\mathrm{T}$, including a single Southern Hemisphere accession in Chile (\texttt{TA\_US\_Ames30933\_S24}, $-51.73^\circ$, $B_z = -23.37\,\mu\mathrm{T}$)~\citep{contreras2023,contreras2023_zenodo}.
+  \item \textbf{\textit{Arabidopsis thaliana} UV-B/UV-C NanoSeq duplex sequencing:} Ultra-accurate nuclear duplex SNV and indel calls under terrestrial solar-band UV-B (\texttt{UVB\_1}) versus germicidal UV-C (\texttt{UVC\_01})~\citep{meyer2025,meyer2025_zenodo,abascal2021}. Because NanoSeq read-level average mapping quality caps at $\mathrm{avg\_mq} = 42.0$, I apply the validated $\mathrm{avg\_mq} \ge 40$ nuclear duplex filter (noting explicitly that a stricter $\mathrm{avg\_mq} \ge 50$ cutoff yields zero calls).
+  \item \textbf{\textit{Arabidopsis thaliana} epigenomic mutation-bias map ($N = 27{,}206$ loci):} Locus-level correlations between de novo SNV/indel rates and histone marks (LSD1 substrates H3K4me1/me2, promoter H3K4me3, heterochromatic H3K9me1/me2, H3K27me1), GC content, ATAC accessibility, and CpG methylation~\citep{monroe2022,monroe2022_github}.
+\end{enumerate}
+
+For the wild TE cohorts, outcomes were modelled via ordinary least squares on $\log(1 + \text{count})$ with standardized geomagnetic predictors ($\beta$ per $1\text{-SD}$ increment in $|B|$ or $B_z$), HC3 heteroskedasticity-consistent standard errors, variance inflation factor (VIF) collinearity diagnostics, and within-population Frisch--Waugh--Lovell (FWL) permutation tests ($N_{\mathrm{perm}} = 2{,}000$). In \textit{A. thaliana}, the naive climate/population model (\texttt{M2}) adjusts for annual solar radiation (\texttt{srad\_annual}), mean annual temperature (\texttt{bio\_01}), annual precipitation (\texttt{bio\_12}), absolute latitude, and broad population group; full biogeographic control (\texttt{M2\_full}) adds longitude, glacial-relict status, and Americas indicators, complemented by homogeneous geographic strata (Mid-Latitude $45^\circ$--$55^\circ\mathrm{N}$, Native Europe non-relict, Old World excluding Americas). In \textit{T. arvense}, regressions adjust for sequencing depth (\texttt{median\_cov}), elevation (\texttt{Altitude}), absolute latitude, and population region. For every model I compute the exact $80\%$-power Minimum Detectable Effect $\mathrm{MDE}_{80\%} = (\exp(2.8\,\mathrm{SE}_{\mathrm{HC3}}) - 1) \times 100\%$.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Dipolar corridor, spin-relaxation kill-switches, and coherent CISS parity breaking}
+\label{sec:res_killswitches}
+
+Exact GKSL solutions across inter-radical separation $r$ and relaxation time $\tau_{\mathrm{rel}}$ establish sharp thermodynamic phase boundaries at $T = 310.15\,\mathrm{K}$ (Figure~\ref{fig:fig1}, Table~\ref{tab:killswitches}). At short donor--acceptor distances ($r \le 0.70\,\mathrm{nm}$), the electron--electron dipolar interaction ($|D| = 227.6$--$1276.3\,\mathrm{MHz}$, exceeding the $50\,\mu\mathrm{T}$ Zeeman frequency by factors of $162$--$911$) locks singlet--triplet evolution and extinguishes weak-field sensitivity ($<0.04\%$ even with CISS). Only inside the mesoscopic corridor $1.00\,\mathrm{nm} \le r \le 4.39\,\mathrm{nm}$---bounded below by dipolar locking and above by cytoplasmic antioxidant ROS screening---does weak geomagnetic modulation survive, reaching $6.89\%$ directional anisotropy and $3.44\%$ odd-parity polarity contrast at $r_{\mathrm{ref}} = 1.90\,\mathrm{nm}$ ($|D| = 11.38\,\mathrm{MHz}$, $\tau_{\mathrm{rel}} = 2\,\mu\mathrm{s}$, $\chi = 60^\circ$), and up to $18.62\%$ anisotropy at $r = 4.39\,\mathrm{nm}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig1_ciss_gksl_parity_and_killswitches.png}
+  \caption{\textbf{Exact open-quantum CISS--GKSL phase boundaries at $T = 310.15\,\mathrm{K}$.} Dipolar distance corridor ($r = 0.394$--$4.39\,\mathrm{nm}$), non-collinear hyperfine--dipolar parity breaking ($\mathbf{B} \to -\mathbf{B}$), coherent versus incoherent-polarization-only controls, and spin-relaxation kill-switches comparing fast-relaxing $[4\mathrm{Fe}\text{--}4\mathrm{S}]$ clusters ($10\,\mathrm{ps}$) and aqueous superoxide ($1\,\mathrm{ns}$) against organic flavin ($1$--$5\,\mu\mathrm{s}$) and G-quadruplex-protected radical pairs ($10\,\mu\mathrm{s}$).}
+  \label{fig:fig1}
+\end{figure}
+
+Spin relaxation imposes an equally unforgiving kill-switch governed by the ratio $\tau_{\mathrm{rel}} / T_{\mathrm{L}}$ ($T_{\mathrm{L}} = 713.65\,\mathrm{ns}$ at $50\,\mu\mathrm{T}$; Table~\ref{tab:killswitches}, Panel~B). Paramagnetic $[4\mathrm{Fe}\text{--}4\mathrm{S}]$ repair-enzyme clusters ($\tau_{\mathrm{rel}} \approx 10\,\mathrm{ps}$, $\tau_{\mathrm{rel}}/T_{\mathrm{L}} = 1.40 \times 10^{-5}$) and freely diffusing aqueous superoxide ($\tau_{\mathrm{rel}} \approx 1\,\mathrm{ns}$, $\tau_{\mathrm{rel}}/T_{\mathrm{L}} = 1.40 \times 10^{-3}$) are completely decohered ($<1.1 \times 10^{-5}\%$ signal), disqualifying unshielded $\mathrm{Fe\text{--}S}$ and aqueous $\mathrm{O_2^{\bullet-}}$ pairs as terrestrial magnetic sensors~\citep{kattnig2017jpcb,player2019}. By contrast, once $\tau_{\mathrm{rel}} \gtrsim 0.5$--$1.0\,\mu\mathrm{s}$---the regime of protein-buried organic flavin/tryptophan and G-quadruplex radical pairs---CISS--Zeno polarity-flip contrast rises sharply from $4.62\%$ ($500\,\mathrm{ns}$) to $9.12\%$ ($2\,\mu\mathrm{s}$) and $12.16\%$ ($10\,\mu\mathrm{s}$).
+
+Crucially, odd-parity $\mathbf{B} \to -\mathbf{B}$ breaking is a strictly quantum-coherent, non-collinear phenomenon (ESM Table~S1). Without CISS ($\chi = 0^\circ$), inversion asymmetry vanishes identically to machine precision ($1.10 \times 10^{-13}\%$). At $k_b = 50\,\mu\mathrm{s}^{-1}$ and $\chi = 60^\circ$, the full CISS-coherent initial state yields $8.03\%$ directional anisotropy and $8.00\%$ polarity contrast, whereas the incoherent-polarization-only control (identical diagonal spin populations without $\ket{S}\bra{T_0}$ coherence) collapses to $0.031\%$ anisotropy and $1.04 \times 10^{-13}\%$ polarity contrast. Tilting the hyperfine axis relative to the dipolar vector ($\beta_{\mathrm{hf}} = 35^\circ$--$75^\circ$) enhances CISS sensitivity $36$- to $132$-fold over the baseline pair, peaking at $131.7\times$ near the magic angle $\beta_{\mathrm{hf}} = 54.7^\circ$.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Exact single-nucleus CISS--GKSL dipolar corridor and spin-relaxation kill-switches at $T = 310.15\,\mathrm{K}$.} Baseline ($\chi = 0^\circ$) versus CISS--Zeno ($\chi = 60^\circ$) directional anisotropy and odd-parity polarity-flip yield contrast at $B_0 = 50\,\mu\mathrm{T}$ ($T_{\mathrm{L}} = 713.65\,\mathrm{ns}$). All Liouvillian trace errors $< 5 \times 10^{-14}$ across the dipolar corridor ($< 2.3 \times 10^{-11}$ at the stiff $10\,\mathrm{ps}$ extreme).}
+  \label{tab:killswitches}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Regime / separation & $|D|$ (MHz) or $\tau_{\mathrm{rel}}$ & $|D|/f_{\mathrm{L}}$ or $\tau_{\mathrm{rel}}/T_{\mathrm{L}}$ & Base aniso. & Base parity / HMF & CISS aniso. & CISS odd-parity (status) \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Panel A: Dipolar corridor sweep ($\tau_{\mathrm{rel}} = 2\,\mu\mathrm{s}$, $B_0 = 50\,\mu\mathrm{T}$, $\chi = 60^\circ$)}} \\
+$r = 0.394$\,nm & $1276.29$ & $910.82$ & $1.15 \times 10^{-6}\%$ & $6.25 \times 10^{-13}\%$ & $3.30 \times 10^{-4}\%$ & $1.65 \times 10^{-4}\%$ (Locked) \\
+$r = 0.700$\,nm & $227.58$ & $162.42$ & $1.53 \times 10^{-3}\%$ & $1.39 \times 10^{-13}\%$ & $0.04\%$ & $0.02\%$ (Locked) \\
+$r = 1.000$\,nm & $78.06$ & $55.71$ & $0.01\%$ & $1.72 \times 10^{-13}\%$ & $0.10\%$ & $0.05\%$ (Viable) \\
+$r = 1.900$\,nm & $11.38$ & $8.12$ & $0.23\%$ & $1.05 \times 10^{-13}\%$ & $6.89\%$ & $3.44\%$ (Viable) \\
+$r = 3.000$\,nm & $2.89$ & $2.06$ & $1.92\%$ & $1.19 \times 10^{-13}\%$ & $16.12\%$ & $7.20\%$ (Viable) \\
+$r = 4.390$\,nm & $0.92$ & $0.66$ & $3.77\%$ & $1.11 \times 10^{-13}\%$ & $18.62\%$ & $4.26\%$ (Viable) \\
+\midrule
+    \multicolumn{7}{l}{\textit{Panel B: Spin-relaxation kill-switch audit ($r = 1.90\,\mathrm{nm}$, $|D| = 11.38\,\mathrm{MHz}$, $T_{\mathrm{L}} = 713.65\,\mathrm{ns}$)}} \\
+{[}4Fe--4S{]} cluster ($10$\,ps) & $1.00 \times 10^{-5}\,\mu\mathrm{s}$ & $1.40 \times 10^{-5}$ & $3.74 \times 10^{-9}\%$ & $-2.49 \times 10^{-10}\%$ & $4.34 \times 10^{-10}\%$ & $3.98 \times 10^{-10}\%$ (Killed) \\
+Aqueous $\mathrm{O_2^{\bullet-}}$ ($1$\,ns) & $1.00 \times 10^{-3}\,\mu\mathrm{s}$ & $1.40 \times 10^{-3}$ & $9.13 \times 10^{-9}\%$ & $6.09 \times 10^{-9}\%$ & $1.08 \times 10^{-5}\%$ & $1.01 \times 10^{-6}\%$ (Killed) \\
+Fast $\mathrm{G}^{\bullet+}$ ($100$\,ns) & $0.10\,\mu\mathrm{s}$ & $0.14$ & $0.05\%$ & $0.01\%$ & $0.98\%$ & $0.98\%$ (Viable) \\
+Intermediate RP ($500$\,ns) & $0.50\,\mu\mathrm{s}$ & $0.70$ & $0.24\%$ & $0.04\%$ & $4.62\%$ & $4.62\%$ (Viable) \\
+Organic flavin ($1\,\mu$s) & $1.00\,\mu\mathrm{s}$ & $1.40$ & $0.39\%$ & $0.05\%$ & $6.94\%$ & $6.94\%$ (Viable) \\
+Organic flavin ($2\,\mu$s) & $2.00\,\mu\mathrm{s}$ & $2.80$ & $0.56\%$ & $0.06\%$ & $9.14\%$ & $9.12\%$ (Viable) \\
+Organic flavin ($5\,\mu$s) & $5.00\,\mu\mathrm{s}$ & $7.01$ & $0.76\%$ & $0.06\%$ & $11.27\%$ & $11.21\%$ (Viable) \\
+G4-protected ($10\,\mu$s) & $10.00\,\mu\mathrm{s}$ & $14.01$ & $0.87\%$ & $0.05\%$ & $12.25\%$ & $12.16\%$ (Viable) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Earth-surface astrodynamic phase boundaries and multi-class amplification}
+\label{sec:res_astro}
+
+Integrating the exact CISS--GKSL response over $1{,}461$ daily NASA OMNI2 records ($2021$--$2024$) draws an unambiguous boundary between sub-threshold and testable Earth-surface astrodynamic regimes (Figure~\ref{fig:fig2}, Table~\ref{tab:regimes}). Although the OMNI2 spectrum clearly resolves solar Bartels rotation ($28.10\,\mathrm{d}$) and Russell--McPherron semiannual ($182.6\,\mathrm{d}$) harmonics~\citep{cliver2000,svalgaard2002,lockwood2020}, quiet scalar geomagnetic fluctuations (\texttt{R1} diurnal $S_q$, $50\,\mathrm{nT}$; \texttt{R2} Bartels/RM RMS) induce $<0.009\%$ recombination-yield variation in statically oriented cells, requiring $>1.2 \times 10^9$ mutational events for $80\%$ power and rendering static scalar space-weather tracking biologically undetectable. Even the extreme May 2024 G5 storm peak (DOY~132, $\Delta B = -412.0\,\mathrm{nT}$; \texttt{R3}) generates only $0.0685\%$ yield contrast ($0.114\%$ quadratic SV/indel/TE shift, $N_{80\%} = 1.79 \times 10^7$ events), and a Carrington-class $-2000\,\mathrm{nT}$ storm (\texttt{R4}) reaches $0.333\%$ yield contrast ($0.554\%$ SV shift).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig2_earth_surface_omni2_and_phase_boundaries.png}
+  \caption{\textbf{Earth-surface OMNI2 astrodynamic forcing ($2021$--$2024$) and multi-class mutational phase boundaries.} Time-series and spectral decomposition of real geomagnetic forcing alongside exact CISS--GKSL yield shifts across regimes \texttt{R1}--\texttt{R8}, linear (SNV) versus quadratic (SV/indel/TE) amplification elasticities, circadian XPA phase gating, and $80\%$-power mutational event budgets.}
+  \label{fig:fig2}
+\end{figure}
+
+In stark contrast, four astrodynamic regimes that alter field \textit{direction}, \textit{geographic intensity/inclination}, \textit{polarity}, or \textit{shielding} (\texttt{R5}--\texttt{R8}) cross into the strongly testable Earth-surface regime (Table~\ref{tab:regimes}). In the single-nucleus CISS-optimized reference limit, Earth-rotation/phototropic vector sweeps ($\theta = 25^\circ \to 85^\circ$, \texttt{R5}) yield $1.75\%$ spin modulation ($2.92\%$ SV/indel/TE shift; $N_{80\%} = 2.74 \times 10^4$), geographic SAA-versus-Pole gradients (\texttt{R6}) yield $6.57\%$ ($10.94\%$ SV shift; $N_{80\%} = 1{,}950$), hypomagnetic shielding (\texttt{R8}) yields $5.92\%$ ($9.86\%$ SV shift; $N_{80\%} = 2{,}401$), and magnetic polarity inversion ($+50\,\mu\mathrm{T}$ vs $-50\,\mu\mathrm{T}$, \texttt{R7}) yields $9.73\%$ ($16.21\%$ SV shift; $N_{80\%} = 889$ events) compared with $1.10 \times 10^{-13}\%$ without CISS.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Earth-surface astrodynamic phase-boundary audit (\texttt{R1}--\texttt{R8}) and $80\%$-power event budgets ($\alpha = 0.01$).} Single-nucleus CISS-optimized yield contrast ($\Delta\Phi/\Phi$), routed SNV ($e_{\mathrm{lin}} = 0.809$) and SV/indel/TE ($e_{\mathrm{quad}} = 1.665$) mutation-rate shifts, and minimum SV/indel/TE event counts required for $80\%$ power.}
+  \label{tab:regimes}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    Astrodynamic regime & Timescale & Base $\Delta\Phi/\Phi$ & CISS $\Delta\Phi/\Phi$ & $\Delta\mu_{\mathrm{SNV}}$ & $\Delta\mu_{\mathrm{SV/TE}}$ & $N_{80\%}$ (SV/TE) & Verdict \\
+    \midrule
+R1: Quiet diurnal $S_q$ ($50$\,nT, static) & 24 h & $7.75 \times 10^{-4}\%$ & $8.32 \times 10^{-3}\%$ & $6.73 \times 10^{-3}\%$ & $0.01\%$ & $1.22 \times 10^{9}$ & Sub-threshold \\
+R2: OMNI2 Bartels/RM RMS (static) & 27 d--6 mo & $5.16 \times 10^{-4}\%$ & $5.54 \times 10^{-3}\%$ & $4.49 \times 10^{-3}\%$ & $9.23 \times 10^{-3}\%$ & $2.74 \times 10^{9}$ & Sub-threshold \\
+R3: May 2024 G5 storm ($-412$\,nT) & 1--3 d & $6.32 \times 10^{-3}\%$ & $0.07\%$ & $0.06\%$ & $0.11\%$ & $1.79 \times 10^{7}$ & Marginal \\
+R4: Carrington storm ($-2000$\,nT) & 1--5 d & $0.03\%$ & $0.33\%$ & $0.27\%$ & $0.55\%$ & $7.61 \times 10^{5}$ & Marginal \\
+R5: Diurnal vector sweep ($60^\circ$) & 24 h (periodic) & $0.46\%$ & $1.75\%$ & $1.42\%$ & $2.92\%$ & $2.74 \times 10^{4}$ & Testable (duplex/MA) \\
+R6: Geographic SAA vs Pole & Sustained ($10^2$--$10^5$ yr) & $0.56\%$ & $6.57\%$ & $5.32\%$ & $10.94\%$ & $1{,}950$ & Strongly testable \\
+R7: Polarity flip ($+50$ vs $-50\,\mu$T) & Lab (days) / Deep-time ($10^4$--$10^6$ yr) & $1.10 \times 10^{-13}\%$ & $9.73\%$ & $7.88\%$ & $16.21\%$ & $889$ & Strongly testable \\
+R8: Hypomagnetic ($50$ vs $<0.1\,\mu$T) & Lab (days) / Excursion ($10^3$ yr) & $0.17\%$ & $5.92\%$ & $4.79\%$ & $9.86\%$ & $2{,}401$ & Strongly testable \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Two biological amplifiers and one rotational constraint shape these phase boundaries (ESM Table~S2). First, because fork-collapse indels, tandem/segmental duplications, intra-TAD structural rearrangements, and DDR-primed retrotranspositions scale superlinearly with persistent lesion load ($e_{\mathrm{quad}} = 1.665$ vs $e_{\mathrm{lin}} = 0.809$ for SNVs), non-coding structural and TE classes experience a $2.06$-fold larger relative modulation and a $4.24$-fold lower required event budget than point mutations---all $100\%$ orthogonal to $^{40}\mathrm{K}$ $\beta$-decay. Second, superimposing human circadian XPA nucleotide excision repair oscillation~\citep{kang2009,kang2010pnas,gaddameedhi2020} amplifies day--night persistent lesion contrast by $2.51\times$ (linear SNV) and $4.94\times$ (quadratic SV/indel/TE), demonstrating how endogenous biological clocks gate astrodynamic diurnal inputs. Third, exact spherical averaging confirms that isotropic rotational tumbling cancels odd-parity polarity contrast to numerical zero ($-2.22 \times 10^{-16}$); preserving a $1\%$ SV polarity signal requires a non-zero cellular molecular alignment fraction of at least $f_{\mathrm{align}} = 6.17\%$ in the 1N reference limit.
+
+\subsection{Multi-nucleus spin baths, chromatin LSD1, and the three-condition selection principle}
+\label{sec:res_multinuc}
+
+Extending the open-quantum engine from one nucleus to exact two-nucleus Liouvillians ($\dim\mathcal{H} = 36$), $N=256$ antithetic Overhauser spin-bath ensembles, and chromatin LSD1/KDM1A uncovers a sharp, physically decisive \textbf{three-condition selection principle} (Figure~\ref{fig:fig3}, Tables~\ref{tab:bath} and~\ref{tab:lsd1}; complete bath and G-quadruplex sensitivity maps in ESM Table~S3).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig3_multinucleus_bath_g4_lsd1_selection_principle.png}
+  \caption{\textbf{Multi-nucleus Overhauser spin-bath collapse, Reference--Probe rescue, and chromatin LSD1 kill-switch.} Exact 1N/2N Liouvillian benchmarks ($\dim\mathcal{H}=12, 36$), $N=256$ antithetic Overhauser bath sweeps comparing two-site isotropic (\texttt{TwoSite\_Iso}), asymmetric G4 (\texttt{Asym\_G4}), and hyperfine-silent Reference--Probe (\texttt{RefProbe\_OneSite}) architectures at $r=1.9$ and $2.5\,\mathrm{nm}$, and asymmetric relaxation kill-switch for chromatin $\mathrm{LSD1/KDM1A}$ $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ versus organic chromatin flavin pairs.}
+  \label{fig:fig3}
+\end{figure}
+
+In exact two-nucleus benchmarks (Table~\ref{tab:bath}, Panel~A), adding the second flavin nitrogen on the \textit{same} radical (\texttt{2N\_FAD\_N5\_N10}) preserves---and slightly strengthens---CISS polarity contrast ($2.974\%$ vs $2.715\%$ for \texttt{1N\_FAD\_N5}). Placing a second strong $^{14}\mathrm{N}$ hyperfine coupling on the \textit{partner} radical (\texttt{2N\_FAD\_N5\_Trp\_N1} or \texttt{2N\_FAD\_N5\_G4\_N2}) cuts polarity contrast roughly in half ($1.224\%$ and $1.289\%$ at $\tau_{\mathrm{rel}} = 5\,\mu\mathrm{s}$, rising to $1.589\%$ at $\tau_{\mathrm{rel}} = 20\,\mu\mathrm{s}$).
+
+When realistic unresolved proton/nitrogen baths ($\sigma_1 = 0.45\,\mathrm{mT} = 12.61\,\mathrm{MHz}$) are included via $N=256$ antithetic Overhauser realizations (Table~\ref{tab:bath}, Panel~B), bath \textit{topology} becomes the decisive discriminator:
+\begin{itemize}
+  \item \textbf{Two-site isotropic baths collapse:} For standard organic radical pairs where both radicals carry broad unresolved hyperfine baths ($\sigma_2 = \sigma_1 = 0.45\,\mathrm{mT}$), random local Overhauser fields overwhelm the $50\,\mu\mathrm{T}$ geomagnetic Zeeman splitting, collapsing polarity contrast to $0.106 \pm 0.066\%$ at $r=1.9\,\mathrm{nm}$ and $0.024 \pm 0.120\%$ at $r=2.5\,\mathrm{nm}$ (statistically indistinguishable from zero).
+  \item \textbf{Partial G4 asymmetry is insufficient:} Even reducing the DNA G-quadruplex partner's bath three-fold (\texttt{Asym\_G4}, $\sigma_2 = 0.1485\,\mathrm{mT}$, $r=2.5\,\mathrm{nm}$) leaves polarity contrast suppressed at $0.073 \pm 0.219\%$.
+  \item \textbf{Single-site Reference--Probe architecture rescues macroscopic contrast:} When the second partner is hyperfine-silent ($\sigma_2 = 0$, the classic Reference--Probe limit~\citep{kattnig2016,babcock2020,smith2025}), CISS polarity-flip contrast is dramatically rescued to $1.648 \pm 0.155\%$ at $r=1.9\,\mathrm{nm}$ ($\tau_{\mathrm{rel}} = 2\,\mu\mathrm{s}$), $3.361 \pm 0.526\%$ at $r=2.5\,\mathrm{nm}$ ($\tau_{\mathrm{rel}} = 5\,\mu\mathrm{s}$), and $4.903 \pm 0.650\%$ at $\sigma_1 = 1.00\,\mathrm{mT}$ (with a $3.766 \pm 0.453\%$ Pole-versus-SAA geographic gradient).
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Exact 1N/2N Liouvillian benchmarks and $N=256$ antithetic Overhauser spin-bath ensembles ($\chi = 60^\circ$).} Comparison of absolute polarity-flip contrast ($+50$ vs $-50\,\mu\mathrm{T}$), geographic Pole-versus-SAA contrast ($65\,\mu\mathrm{T}, 5^\circ$ vs $23\,\mu\mathrm{T}, 50^\circ$), and hypomagnetic ($0$ vs $50\,\mu\mathrm{T}$) yield shifts ($\text{mean} \pm \text{SE}$ for $N=256$ bath runs).}
+  \label{tab:bath}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Architecture / model & $r$ (nm) & $\tau_{\mathrm{rel}}$ ($\mu$s) & $\sigma_1 / \sigma_2$ (mT) & $|\Delta\Phi_{\mathrm{pol}}|$ & $\Delta\Phi_{\mathrm{Pole-SAA}}$ & $\Delta\Phi_{\mathrm{HMF}}$ \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Panel A: Exact Liouvillian benchmarks ($\dim\mathcal{H} = 12, 36$; $\chi = 60^\circ$)}} \\
+1N $\mathrm{FAD}$ N5 (exact, $\dim\mathcal{H}=12$) & $1.9$ & $2.0$ & --- & $2.715\%$ & $-0.638\%$ & $-2.652\%$ \\
+2N $\mathrm{FAD}$ N5+N10 ($\dim\mathcal{H}=36$) & $1.9$ & $2.0$ & --- & $2.974\%$ & $-0.751\%$ & $-2.616\%$ \\
+2N $\mathrm{FAD}$ N5 + $\mathrm{Trp}$ N1 ($\dim\mathcal{H}=36$) & $1.9$ & $2.0$ & --- & $1.224\%$ & $-0.216\%$ & $-0.873\%$ \\
+2N $\mathrm{FAD}$ N5 + G4 N2 ($\tau_{\mathrm{rel}}=5\,\mu$s) & $2.0$ & $5.0$ & --- & $1.289\%$ & $-0.076\%$ & $-1.033\%$ \\
+2N $\mathrm{FAD}$ N5 + G4 N2 ($\tau_{\mathrm{rel}}=20\,\mu$s) & $2.0$ & $20.0$ & --- & $1.589\%$ & $-0.131\%$ & $-1.243\%$ \\
+\midrule
+    \multicolumn{7}{l}{\textit{Panel B: $N=256$ antithetic Overhauser spin-bath ensembles ($\sigma_1 = 0.45$ or $1.00\,\mathrm{mT}$, $\chi = 60^\circ$)}} \\
+Two-site isotropic ($\sigma_2=\sigma_1$) & $1.9$ & $2.0$ & $0.45 / 0.45$ & $0.106 \pm 0.066\%$ & $-0.073 \pm 0.038\%$ & $-0.001\%$ \\
+Two-site isotropic ($\sigma_2=\sigma_1$) & $2.5$ & $5.0$ & $0.45 / 0.45$ & $0.024 \pm 0.120\%$ & $-0.104 \pm 0.060\%$ & $-0.072\%$ \\
+Asymmetric G4 ($\sigma_2=0.33\,\sigma_1$) & $2.5$ & $5.0$ & $0.45 / 0.15$ & $0.073 \pm 0.219\%$ & $0.161 \pm 0.151\%$ & $0.011\%$ \\
+Reference--Probe ($\sigma_2=0$) & $1.9$ & $2.0$ & $0.45 / 0.00$ & $1.648 \pm 0.155\%$ & $-0.189 \pm 0.115\%$ & $-0.057\%$ \\
+Reference--Probe ($\sigma_2=0$) & $2.5$ & $5.0$ & $0.45 / 0.00$ & $3.361 \pm 0.526\%$ & $0.636 \pm 0.489\%$ & $-0.665\%$ \\
+Reference--Probe ($\sigma_2=0$, high bath) & $2.5$ & $5.0$ & $1.00 / 0.00$ & $4.903 \pm 0.650\%$ & $3.766 \pm 0.453\%$ & $0.797\%$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Applying the asymmetric spin-relaxation audit to chromatin-tethered LSD1/KDM1A ($r=2.0\,\mathrm{nm}$, Table~\ref{tab:lsd1}) exposes an equally sharp dark-chromatin boundary. Although $\mathrm{O_2^{\bullet-}}$ is naturally hyperfine-free ($\sigma_2 = 0$, satisfying the Reference--Probe bath condition), rapid spin--orbit relaxation in free aqueous solution ($\tau_{\mathrm{rel},2} = 1\,\mathrm{ns}$) kills CISS polarity contrast at $0.0059\%$, and even $10$-fold rotational hindrance ($10\,\mathrm{ns}$) remains killed at $0.0934\%$. Only if the LSD1 active pocket immobilizes $\mathrm{O_2^{\bullet-}}$ (or an analogous hyperfine-silent radical scavenger) to $\tau_{\mathrm{rel},2} \ge 50$--$500\,\mathrm{ns}$ does marginal polarity contrast emerge ($0.208\%$--$0.407\%$, reaching $0.814\%$ at $2\,\mu\mathrm{s}$), comparable to symmetric organic chromatin flavin pairs at $5$--$10\,\mu\mathrm{s}$ ($0.316\%$--$0.360\%$). Together, Tables~\ref{tab:killswitches}--\ref{tab:lsd1} establish the \textbf{three-condition selection principle} for any viable Earth-surface open-quantum DNA sensor: (1) mesoscopic dipolar separation ($1.0$--$4.39\,\mathrm{nm}$) with $\tau_{\mathrm{rel}} \gtrsim 0.5$--$1\,\mu\mathrm{s}$ on \textit{both} partners, (2) CISS coherence plus macroscopic cellular orientation ($f_{\mathrm{align}} \gtrsim 6\%$), and (3) a strongly asymmetric Reference--Probe nuclear hyperfine bath ($\sigma_2 \ll B_0$).
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Chromatin LSD1/KDM1A asymmetric spin-relaxation audit ($r = 2.00\,\mathrm{nm}$, $\chi = 60^\circ$).} Comparison of $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ across superoxide relaxation times $\tau_{\mathrm{rel},2}$ ($\tau_{\mathrm{rel},1} = 2.0\,\mu\mathrm{s}$) versus symmetric organic chromatin flavin radical pairs.}
+  \label{tab:lsd1}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Chromatin sub-channel & $\tau_{\mathrm{rel},1}$ ($\mu$s) & $\tau_{\mathrm{rel},2}$ ($\mu$s) & $\tau_{\mathrm{rel},2}/T_{\mathrm{L}}$ & $\Delta\Phi_{\mathrm{pol}}$ & $\Delta\Phi_{\mathrm{Pole-SAA}}$ & Status \\
+    \midrule
+LSD1 $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ (free aqueous $\mathrm{O_2^{\bullet-}}$) & $2.0$ & $1.00 \times 10^{-3}$ & $1.40 \times 10^{-3}$ & $0.0059\%$ & $-0.0132\%$ & Killed ($<0.1\%$) \\
+LSD1 $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ (partially hindered) & $2.0$ & $0.01$ & $0.01$ & $0.0934\%$ & $-0.0580\%$ & Killed ($<0.1\%$) \\
+LSD1 $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ (strongly immobilized) & $2.0$ & $0.10$ & $0.14$ & $0.2294\%$ & $-0.0828\%$ & Marginal ($0.1$--$1\%$) \\
+LSD1 $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ (hypothetical $500$\,ns) & $2.0$ & $0.50$ & $0.70$ & $0.4070\%$ & $0.0000\%$ & Marginal ($0.1$--$1\%$) \\
+LSD1 $[\mathrm{FADH^{\bullet}\text{--}O_2^{\bullet-}}]$ (hypothetical $2\,\mu$s) & $2.0$ & $2.00$ & $2.80$ & $0.8140\%$ & $-0.0179\%$ & Marginal ($0.1$--$1\%$) \\
+Organic chromatin flavin pair ($1\,\mu$s) & $1.0$ & $1.00$ & $1.40$ & $0.1457\%$ & $0.0280\%$ & Marginal ($0.1$--$1\%$) \\
+Organic chromatin flavin pair ($5\,\mu$s) & $5.0$ & $5.00$ & $7.01$ & $0.3164\%$ & $0.1027\%$ & Marginal ($0.1$--$1\%$) \\
+Organic chromatin flavin pair ($10\,\mu$s) & $10.0$ & $10.00$ & $14.01$ & $0.3600\%$ & $0.1244\%$ & Marginal ($0.1$--$1\%$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Open-data wild terrestrial genomics, photochemical funnels, and chromatin bias}
+\label{sec:res_genomics}
+
+To test whether geographic geomagnetic gradients leave a detectable signature in existing wild terrestrial genomes---and to diagnose empirical confounding rigorously---I audited four open public genomic datasets using official IGRF-14 field vectors (Figure~\ref{fig:fig4}, Table~\ref{tab:genomics}; full supplementary strata and spectra in ESM Tables~S4 and~S5).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig4_open_data_terrestrial_genomics_audit.png}
+  \caption{\textbf{Open-data terrestrial genomics audit across wild plant cohorts, UV-B/UV-C NanoSeq duplex sequencing, and epigenomic mutation bias.} Biogeographic confounder collapse in \textit{A. thaliana} 1001G/TEPID ($n=191$) and \textit{T. arvense} ($n=278$) geomagnetic regressions, $80\%$-power minimum detectable effect ($\mathrm{MDE}_{80\%}$) comparison against theoretical CISS--GKSL predictions, UV-B versus UV-C nuclear duplex mutational spectra, and Monroe \textit{et al.} chromatin-mark correlations across $27{,}206$ loci.}
+  \label{fig:fig4}
+\end{figure}
+
+\textbf{Biogeographic confounder trap and observational null in wild TE cohorts.} In \textit{A. thaliana} ($n=190$ with complete climate covariates), a naive regression controlling for annual solar radiation, temperature, precipitation, absolute latitude, and broad population group without longitude or relict indicators produces an apparent highly significant negative correlation between geomagnetic intensity $|B|$ and singleton TE insertions ($\beta = -0.268 \pm 0.078$, $p_{\mathrm{HC3}} = 5.90 \times 10^{-4}$, $p_{\mathrm{perm}} = 5.0 \times 10^{-4}$; Table~\ref{tab:genomics}). However, diagnostic inspection reveals that this signal is driven entirely by spatial--phylogenetic confounding: ancient glacial relict accessions ($n=3$, exemplified by Cape Verde \texttt{Cvi-0} at $15.11^\circ\mathrm{N}$, $|B| = 32.46\,\mu\mathrm{T}$, carrying $220$ singleton insertions and $71$ singleton deletions) and recent Americas introductions ($n=16$). Once longitude, relict status, and Americas indicators are included (\texttt{M2\_full}), or when the cohort is restricted to homogeneous geographic strata---Mid-Latitude $45^\circ$--$55^\circ\mathrm{N}$ ($n=134$, $\mathrm{VIF} = 2.67$, $\beta = -0.047 \pm 0.074$, $p_{\mathrm{HC3}} = 0.528$), Native Europe non-relict ($n=155$, $p_{\mathrm{HC3}} = 0.706$), or Old World excluding Americas ($n=174$, $p_{\mathrm{HC3}} = 0.553$)---every geomagnetic slope collapses cleanly to null (Table~\ref{tab:genomics}; ESM Table~S4).
+
+Independent replication in \textit{T. arvense} ($n=278$) confirms this observational null. Across all global populations, neither geomagnetic intensity $|B|$ ($\beta = -0.032 \pm 0.365$, $p_{\mathrm{HC3}} = 0.930$, $\mathrm{VIF} = 2.37$) nor vertical polarity $B_z$ ($\beta = -0.033 \pm 0.592$, $p_{\mathrm{HC3}} = 0.955$, $\mathrm{VIF} = 1.82$) associates with singleton TE insertions or retrotransposon singletons ($\beta = -0.042 \pm 0.362$, $p_{\mathrm{HC3}} = 0.907$). Restricting \textit{T. arvense} to Eurasia alone induces extreme collinearity between $|B|$ and geographic coordinates ($\mathrm{VIF} = 2304.69$), confirming that global multi-longitude sampling is essential for geomagnetic identifiability. Only one Southern Hemisphere accession is present in the open \textit{T. arvense} dataset (Chile \texttt{TA\_US\_Ames30933\_S24}, $-51.73^\circ\mathrm{S}$, $B_z = -23.37\,\mu\mathrm{T}$, $25$ retrotransposon singletons vs North American median $15.0$, $n_{\mathrm{north}} = 22$; ESM Table~S4, Panel~B), leaving cross-hemisphere polarity testing strictly descriptive ($n_{\mathrm{south}} = 1$).
+
+Crucially, computing $\mathrm{MDE}_{80\%}$ from the empirical HC3 standard errors explains \textit{why} wild cohorts cannot adjudicate the open-quantum prediction: even the tightest unconfounded stratum (\textit{A. thaliana} Mid-Latitude $45^\circ$--$55^\circ\mathrm{N}$) has $\mathrm{MDE}_{80\%} = 23.2\%$ per $1\text{-SD}$ field shift, rising to $92.7\%$ under full global control and $177.7\%$ in global \textit{T. arvense} (Table~\ref{tab:genomics}). Because the physically rescued Reference--Probe Pole-versus-SAA shift is $\sim 0.6\%$--$3.8\%$ (Table~\ref{tab:bath}), existing wild plant TE cohorts are underpowered by factors of $6\times$ to $50\times$.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Open-data wild terrestrial geomagnetic genomics audit (\textit{A. thaliana} $n=190$ and \textit{T. arvense} $n=278$).} Standardized OLS slopes ($\beta \pm \mathrm{SE}_{\mathrm{HC3}}$ on $\log(1+\text{count})$ per $1\text{-SD}$ geomagnetic shift), HC3 and within-group FWL permutation $p$-values ($N_{\mathrm{perm}}=2000$), multicollinearity VIF, and $80\%$-power Minimum Detectable Effect ($\mathrm{MDE}_{80\%}$).}
+  \label{tab:genomics}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Cohort / specification & $n$ & Pred. & $\beta_{\mathrm{full}} \pm \mathrm{SE}_{\mathrm{HC3}}$ & $p_{\mathrm{HC3}}$ & $p_{\mathrm{perm}}$ & VIF & $\mathrm{MDE}_{80\%}$ \\
+    \midrule
+\textit{A. thaliana} global (naive M2, no lon/relict) & 190 & $|B|$ & $-0.268 \pm 0.078$ & $0.0006$ & $0.0005$ & $2.29$ & $24.4\%$ \\
+\textit{A. thaliana} full (+lon, relict, Americas) & 190 & $|B|$ & $-0.171 \pm 0.234$ & $0.4648$ & $0.2579$ & $22.71$ & $92.7\%$ \\
+\textit{A. thaliana} Mid-Lat ($45$--$55^\circ$N) & 134 & $|B|$ & $-0.047 \pm 0.074$ & $0.5281$ & $0.4828$ & $2.67$ & $23.2\%$ \\
+\textit{A. thaliana} Native Europe (non-relict) & 155 & $|B|$ & $-0.210 \pm 0.556$ & $0.7058$ & $0.6692$ & $142.65$ & $374.4\%$ \\
+\textit{A. thaliana} Old World (excl. Americas) & 174 & $|B|$ & $-0.215 \pm 0.362$ & $0.5525$ & $0.2049$ & $26.09$ & $175.7\%$ \\
+\textit{T. arvense} global (all populations) & 278 & $|B|$ & $-0.032 \pm 0.365$ & $0.9297$ & $0.3758$ & $2.37$ & $177.7\%$ \\
+\textit{T. arvense} global (polarity $B_z$) & 278 & $B_z$ & $-0.033 \pm 0.592$ & $0.9553$ & $0.2844$ & $1.82$ & $425.3\%$ \\
+\textit{T. arvense} global (retrotransposons) & 278 & $|B|$ & $-0.042 \pm 0.362$ & $0.9067$ & $0.2429$ & $2.37$ & $175.5\%$ \\
+\textit{T. arvense} Eurasia only (collinear) & 255 & $|B|$ & $+1.991 \pm 1.081$ & $0.0654$ & $0.0465$ & $2304.69$ & $1962.6\%$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textbf{Photochemical funnel and chromatin-mark grounding.} While wild latitudinal cohorts are underpowered for geomagnetic contrasts, the two downstream biological funnels required by this Earth-surface framework are strongly corroborated in open data (ESM Table~S5). First, in \textit{A. thaliana} NanoSeq nuclear duplex sequencing ($\mathrm{avg\_mq} \ge 40$)~\citep{meyer2025,meyer2025_zenodo}, physiological solar-band UV-B irradiation (\texttt{UVB\_1}) yields $234$ nuclear duplex SNVs dominated by dipyrimidine $\mathrm{C>T}$ transitions ($62.39\%$, with $12$ deletions and $0$ insertions; indel/SNV ratio $0.051$), directly confirming that Earth-surface UV-B photolesions feed into both SNV and deletion channels targeted by flavoprotein photolyase repair (compared with $139$ SNVs, $53.96\%$ $\mathrm{C>T}$, $4$ deletions, $1$ insertion under UV-C \texttt{UVC\_01}). Second, across $N = 27{,}206$ loci in the Monroe \textit{et al.} epigenomic mutation dataset~\citep{monroe2022,monroe2022_github}, LSD1/KDM1A active gene-body substrates exhibit strong negative mutation correlations---H3K4me1 ($\rho_{\mathrm{SNV}} = -0.147$, $p = 1.53 \times 10^{-131}$; $Q_4/Q_1$ SNV ratio $0.057$) and H3K4me2 ($\rho_{\mathrm{SNV}} = -0.112$, $p = 3.57 \times 10^{-77}$)---whereas constitutive heterochromatin marks linked to TE silencing exhibit positive mutational enrichment: H3K9me1 ($\rho_{\mathrm{SNV}} = +0.043$, $p = 9.52 \times 10^{-13}$; $Q_4/Q_1$ indel ratio $2.05$) and H3K9me2 ($\rho_{\mathrm{SNV}} = +0.066$, $p = 6.65 \times 10^{-28}$; $\rho_{\mathrm{InDel}} = +0.084$, $p = 5.97 \times 10^{-44}$). GC content correlates negatively with baseline mutation rate ($\rho_{\mathrm{SNV}} = -0.070$, $p = 3.94 \times 10^{-31}$), confirming that any chromatin-tethered spin-selective mutational perturbation acts against a strongly non-uniform epigenomic baseline that prioritizes heterochromatic non-coding domains.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Physical phase boundaries across physiological and ambient temperatures}
+\label{sec:disc_physics}
+
+By confronting the three non-negotiable pillars with exact Liouvillian dynamics, this study replaces speculative cosmic--genomic correlations with a falsifiable map of what physics permits and forbids on Earth's surface~\citep{garcia2026plosone}. Two broad classes of naive hypotheses are quantitatively eliminated: (i) static scalar space-weather tracking (\texttt{R1}--\texttt{R2}, $<0.009\%$ yield shift; even G5 storms \texttt{R3} sit at $0.069\%$), and (ii) fast-relaxing $[4\mathrm{Fe}\text{--}4\mathrm{S}]$ clusters, free aqueous superoxide, or unaligned isotropically tumbling two-site organic radical pairs ($<0.11\%$).
+
+Because the spin Hamiltonian $H(\mathbf{B})$ is temperature-independent and thermal energy ($24.8$--$26.7\,\mathrm{meV}$) vastly exceeds nuclear Zeeman splittings throughout the biosphere, evaluating the phase boundaries at warm-blooded mammalian temperature ($T = 310.15\,\mathrm{K}$, $37^\circ\mathrm{C}$) establishes a conservative stress test. Plants, ectotherms, and environmental microbes living at $15$--$25^\circ\mathrm{C}$ ($288$--$298\,\mathrm{K}$) experience slightly gentler thermal agitation and equal or slightly longer spin-relaxation times $\tau_{\mathrm{rel}}$, meaning that every kill-switch remains binding while viable organic radical pairs operate on the same or slightly more favourable side of the phase boundaries.
+
+Simultaneously, the calculations identify a narrow but physically rigorous corridor---orthogonal to endogenous $^{40}\mathrm{K}$ ionizing radiation---in which astrodynamic directional, geographic, and polarity time flow can couple into Earth-surface DNA repair and mutational supply. Specifically, when CISS-coherent charge transfer ($\chi > 0$) operates inside the mesoscopic dipolar window ($1.0$--$4.39\,\mathrm{nm}$) with $\tau_{\mathrm{rel}} \gtrsim 1\,\mu\mathrm{s}$, non-zero cellular alignment ($f_{\mathrm{align}} \gtrsim 6\%$), and a hyperfine-silent Reference--Probe partner ($\sigma_2 \ll B_0$), exact GKSL dynamics rescue $1.65\%$--$4.90\%$ odd-parity $\mathbf{B} \to -\mathbf{B}$ contrast even under realistic $0.45$--$1.00\,\mathrm{mT}$ multi-nucleus Overhauser baths (Table~\ref{tab:bath}). This result reconciles the CISS parity-breaking predictions of~\citet{luo2021}, \citet{fay2023}, and~\citet{gwynn2026} with the multi-nucleus Overhauser constraints established by~\citet{kattnig2016}, \citet{player2019}, \citet{babcock2020}, and~\citet{smith2025}.
+
+Importantly, the Reference--Probe selection principle narrows future biochemical discovery: standard flavin--tryptophan or flavin--guanine radical pairs suffer severe two-site Overhauser washout unless the partner radical is effectively hyperfine-free and slowly relaxing (such as an immobilized protein-pocket radical or dioxygen/superoxide-like species with suppressed spin--orbit relaxation, or a photolyase--lesion intermediate whose spin dynamics are transiently decoupled from broad proton baths)~\citep{kattnig2017jpcb,gravell2025,siebert2023,pan2023}. Furthermore, the quadratic amplification of fork-collapse indels, duplications, structural rearrangements, and DDR-primed retrotranspositions ($e_{\mathrm{quad}} = 1.665$) paired with circadian XPA repair gating ($4.94\times$ quadratic phase contrast~\citep{kang2009,kang2010pnas,gaddameedhi2020}) explains why non-coding heterochromatic and repeat-rich loci---not protein-coding SNVs---constitute the highest-sensitivity genomic readout.
+
+\subsection{Closing the wild-cohort power gap with decisive Earth-surface experiments}
+\label{sec:disc_experiments}
+
+This open-data genomics audit demonstrates why observational biogeography alone is a hazardous testbed for weak geomagnetic mutagenesis. In wild \textit{A. thaliana}, an unadjusted regression produced a tempting $p = 5.9 \times 10^{-4}$ geomagnetic slope that evaporated completely ($p = 0.53$--$0.71$) once Cape Verde relict and Americas demographic history were controlled, while \textit{T. arvense} showed pure null slopes globally ($p = 0.91$--$0.96$) and catastrophic geographic collinearity ($\mathrm{VIF} = 2305$) within Eurasia. Even in the cleanest mid-latitude stratum, wild TE cohorts carry $\mathrm{MDE}_{80\%} = 23.2\%$---six to fifty times too coarse to detect a $0.5\%$--$4\%$ open-quantum effect.
+
+Rather than relying on confounded natural clines, the power calculations (\texttt{R7}--\texttt{R8}, Table~\ref{tab:regimes}) prescribe a decisive, modest-scale Earth-surface laboratory test:
+\begin{enumerate}
+  \item \textbf{Isogenic Helmholtz-inversion and hypomagnetic duplex sequencing:} Expose oriented monolayers or phototropically aligned seedlings of a photolyase-active organism (\textit{A. thaliana} or \textit{Saccharomyces cerevisiae} under controlled solar-band UV-B + blue photoreactivating light) across three randomized magnetic arms---$+\mathbf{B}_0$ ($+50\,\mu\mathrm{T}$), $-\mathbf{B}_0$ ($-50\,\mu\mathrm{T}$, testing CISS odd-parity breaking directly), and hypomagnetic ($<0.1\,\mu\mathrm{T}$)---with an isotropic-tumbling / clinostat negative control (predicted null by spherical symmetry). Using error-corrected duplex sequencing (NanoSeq~\citep{abascal2021,meyer2025}) targeting non-coding heterochromatic and dipyrimidine/G4 regions, collecting $\sim 10^3$--$10^4$ independent de novo events per arm achieves $80\%$ power ($\alpha = 0.01$) to detect a $\ge 3\%$--$10\%$ polarity or hypomagnetic shift.
+  \item \textbf{Subterranean ionizing-floor control:} Repeating the identical $\pm 50\,\mu\mathrm{T}$ versus hypomagnetic Helmholtz protocol inside an established deep-underground low-radiation laboratory (e.g., Gran Sasso / WIPP / Modane, where external cosmic muons are attenuated by $>10^5\times$ while $^{40}\mathrm{K}$ remains unchanged~\citep{lampe2017,morciano2018,esposito2020,porrazzo2022}) cleanly separates non-ionizing CISS spin coupling from any residual secondary cosmic-ray ionizing contribution.
+\end{enumerate}
+
+\subsection{Scale separation, limitations, and \textit{a priori} falsification criteria}
+\label{sec:disc_limits}
+
+Three methodological boundaries govern interpretation of these results. First, all theoretical effect sizes reported here apply strictly to sub-cellular mutation supply ($\mu$); translating $\Delta\mu/\mu$ into standing polymorphism or deep-time evolutionary divergence requires separate population-genetic modelling of effective population size ($N_{\mathrm{eff}}$), selection coefficients ($s_{\mathrm{eff}}$), and demographic history, especially in conserved non-coding elements such as HARs/HAQERs~\citep{keough2022}. Second, these GKSL models treat nuclear baths in the semiclassical Overhauser limit and parameterize CISS via an effective angle $\chi = 60^\circ$ at fixed $J = 0$; \textit{in vivo} measurements of CISS spin polarization, exchange coupling $J(r)$, and intracellular chromatin alignment $f_{\mathrm{align}}$ remain open experimental parameters~\citep{bloom2024,eckvahl2023}. Third, this framework is explicitly falsifiable under \textit{a priori} criteria: if an oriented, UV-B-photoreactivating, Helmholtz-inverted ($\pm 50\,\mu\mathrm{T}$) isogenic duplex-sequencing experiment accumulating $\ge 10^4$ de novo non-coding mutations per arm observes $|\Delta\mu_{\mathrm{pol}}/\mu| < 1\%$ ($p > 0.05$) despite confirmed photolyase activity and molecular alignment, the CISS--GKSL Earth-surface mutagenesis channel is refuted for that biological platform. Conversely, observing a statistically significant odd-parity $\mathbf{B} \to -\mathbf{B}$ mutational asymmetry that vanishes under clinostat tumbling and persists underground would provide direct, physically grounded evidence that astrodynamic magnetic vector flow modulates terrestrial DNA mutagenesis through open-quantum spin dynamics.
+
+\subsection{Concluding perspective}
+\label{sec:disc_conclusion}
+
+Stepping back from the quantum-dynamical and statistical machinery, this work delivers three clear answers for biologists, biophysicists, and evolutionary geneticists. First, \textit{ordinary space weather and surface cosmic-ray ionization do not drive measurable DNA mutagenesis in everyday surface life}: endogenous cellular radioactivity ($^{40}\mathrm{K}$) masks surface cosmic rays, and quiet geomagnetic ripples are orders of magnitude too weak to overcome thermal noise. Second, \textit{quantum spin physics still leaves one narrow, realistic doorway open on Earth's surface}: when light-activated or chromatin-tethered DNA repair enzymes transfer electrons across $1.0$--$4.4\,\mathrm{nm}$ through chiral DNA--protein bridges in partially aligned cells, Earth's magnetic polarity and daily rotation can shift repair yields by $1\%$--$5\%$---and roughly double that contrast in non-coding deletions, rearrangements, and mobile-element insertions---provided one partner radical is magnetically quiet and survives for roughly a microsecond. Third, \textit{the next decisive step is a clean benchtop experiment, not larger geographic surveys of wild plants}: because migration history and climate confound natural populations at the $>20\%$ level, an isogenic Helmholtz-coil polarity-reversal assay paired with error-corrected duplex sequencing can confirm or decisively rule out this quantum-biological mutagenesis channel within a single laboratory study.
+
+\section*{Declarations}
+
+\noindent\textbf{Ethics.} This work is purely computational and relies exclusively on published theoretical physics and publicly available open-access genomic datasets; no human subjects, animal experiments, or controlled-access clinical data were used, so institutional ethical approval was not required.
+
+\medskip\noindent\textbf{Data accessibility.} All external datasets analysed in this study are publicly accessible under open licenses: official IAGA IGRF-14 spherical harmonic coefficients~\citep{igrf14_zenodo}; \textit{Arabidopsis thaliana} 1001 Genomes/TEPID transposable-element polymorphisms and bioclimatic covariates~\citep{stuart2016_zenodo,clauw2022_zenodo}; \textit{Thlaspi arvense} global transposable-element polymorphisms~\citep{contreras2023_zenodo}; \textit{A. thaliana} UV-B/UV-C NanoSeq duplex-sequencing calls~\citep{meyer2025_zenodo}; and \textit{A. thaliana} epigenomic mutation-bias tables~\citep{monroe2022_github}. Solar-wind and geomagnetic time series ($2021$--$2024$) derive from the public NASA/GSFC OMNI2 archive. All path-portable analysis scripts, intermediate CSV tables, JSON summaries, figures, and manuscript/ESM LaTeX sources are openly archived at \url{https://github.com/nahuelaquiles/earth-surface-ciss-quantum-dna}~\citep{garcia2026_github}, with complete mathematical derivations and supplementary tables provided in the accompanying Electronic Supplementary Material.
+
+\medskip\noindent\textbf{Declaration of AI use.} AI-assisted computational tools were used during code verification, numerical table formatting, and manuscript drafting; I reviewed, verified, and take full scientific responsibility for all equations, calculations, data audits, and interpretations.
+
+\medskip\noindent\textbf{Authors' contributions.} N.A.G. conceived the study, formulated the theoretical and empirical framework, verified all computational models and open-data audits, and wrote and approved the final manuscript.
+
+\medskip\noindent\textbf{Conflict of interest declaration.} I declare no competing financial or non-financial interests.
+
+\medskip\noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\medskip\noindent\textbf{Acknowledgements.} I thank the open-data genomics and geomagnetic consortia (IAGA, NASA/GSFC OMNI2, 1001 Genomes, TEPID, and the authors of the \textit{T. arvense}, NanoSeq, and Monroe \textit{et al.} archives) for making primary datasets openly accessible for reproducible verification.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

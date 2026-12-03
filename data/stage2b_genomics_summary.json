@@ -1,0 +1,18 @@
+{
+  "wall_seconds": 25.53,
+  "arabidopsis_n": 191,
+  "arabidopsis_midlat_n": 135,
+  "arabidopsis_native_europe_n": 156,
+  "thlaspi_n": 278,
+  "thlaspi_south_n": 1,
+  "mde_80pct_arabidopsis_midlat_pct": 23.159662047451857,
+  "mde_80pct_arabidopsis_full_ctrl_pct": 92.72430276848287,
+  "mde_80pct_thlaspi_global_pct": 177.66452816097046,
+  "nanoseq_uvb_snvs": 234,
+  "nanoseq_uvb_ct_pct": 62.39316239316239,
+  "nanoseq_uvb_vstrict_snvs": 0,
+  "nanoseq_uvb_vstrict_ct_pct": 0.0,
+  "nanoseq_uvc_snvs": 139,
+  "nanoseq_uvc_ct_pct": 53.9568345323741,
+  "monroe_n_loci": 27206
+}

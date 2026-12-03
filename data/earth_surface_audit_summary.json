@@ -1,0 +1,33 @@
+{
+  "temperature_K": 310.15,
+  "kBT_meV": 26.726659112093,
+  "k40_floor_cDSB_per_cell_yr": 0.001438,
+  "r_ref_nm": 1.9,
+  "D_ref_MHz": 11.380889924827121,
+  "omni2_days": 1461,
+  "omni2_bartels_peak_days": 28.096153846153843,
+  "omni2_semiannual_peak_days": 182.625,
+  "peak_storm_year": 2024,
+  "peak_storm_doy": 132,
+  "peak_storm_dB_nT": -412.0,
+  "peak_storm_exact_rel_dPhi_pct": 0.06851524990202955,
+  "elasticity_linear_SNV": 0.8092975991925175,
+  "elasticity_quadratic_SV_indel_TE": 1.6653866846940093,
+  "human_circadian_XPA_linear_ratio": 2.5068983726638225,
+  "human_circadian_XPA_quadratic_ratio": 4.942946331576492,
+  "ciss_polarity_flip_Phi_pct": 9.73327433256177,
+  "base_polarity_flip_Phi_pct": 1.0957374794786955e-13,
+  "diurnal_rot_sweep_Phi_pct": 1.7539057684058952,
+  "hmf_vs_50uT_Phi_pct": 5.921950759887375,
+  "geographic_saa_vs_pole_Phi_pct": 6.571259107721629,
+  "iso_tumbling_polarity_flip_diff": -2.220446049250313e-16,
+  "min_alignment_fraction_for_1pct_SV_polarity_signal": 0.061691587758683566,
+  "ciss_coh_vs_incoh_kb50_anisotropy_pct": {
+    "coherent": 8.034732807835377,
+    "incoherent_pol_only": 0.0313268622783148
+  },
+  "ciss_coh_vs_incoh_kb50_polarity_pct": {
+    "coherent": 8.003306452195314,
+    "incoherent_pol_only": 1.0351047500559465e-13
+  }
+}

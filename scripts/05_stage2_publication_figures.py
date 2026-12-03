@@ -51,8 +51,8 @@ def make_fig3():
     fig = plt.figure(figsize=(14.0, 10.2), dpi=300)
     gs = gridspec.GridSpec(2, 2, hspace=0.40, wspace=0.30, left=0.07, right=0.96, top=0.92, bottom=0.08)
     fig.suptitle(
-        "Stage 2A: Multi-Nucleus Overhauser Broadening, G-Quadruplex & Chromatin LSD1 Open-Quantum Selection Principle (T = 310.15 K)",
-        fontsize=12.0, fontweight="bold", y=0.97
+        "Multi-Nucleus Overhauser Bath Architecture, G-Quadruplex & Chromatin LSD1 Open-Quantum Selection Principle (T = 310.15 K)",
+        fontsize=11.8, fontweight="bold", y=0.97
     )
 
     # --- Panel A: Exact 2-Nucleus Sparse Liouvillian Benchmark (dim H = 36) ---
@@ -68,21 +68,21 @@ def make_fig3():
     x = np.arange(len(ciss_models))
     w = 0.36
     b1 = axA.bar(x - w / 2, subA["rel_anisotropy_50uT_pct"], width=w, color="#4F44E1", edgecolor="#222222", linewidth=0.6, label="CISS Anisotropy (50 uT)")
-    b2 = axA.bar(x + w / 2, subA["rel_polarity_flip_50uT_pct"], width=w, color="#009E73", edgecolor="#222222", linewidth=0.6, label="CISS Polarity Flip (B -> -B)")
+    b2 = axA.bar(x + w / 2, subA["rel_polarity_flip_50uT_pct"], width=w, color="#009E73", edgecolor="#222222", linewidth=0.6, label="Full Polarity Flip (B -> -B)")
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
-            axA.text(bar.get_x() + bar.get_width() / 2, h + 0.14, f"{h:.2f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+            axA.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{h:.2f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
     axA.set_xticks(x)
     axA.set_xticklabels([m[1] for m in ciss_models], fontsize=8.0)
     axA.set_ylabel("Relative Reaction Yield Shift (%)")
-    axA.set_ylim(0, 7.4)
+    axA.set_ylim(0, 10.6)
     axA.set_title("A. Exact 2-Nucleus Liouvillian (dim H = 36, chi = 60 deg)", loc="left", pad=8)
     axA.legend(frameon=False, loc="upper right")
-    axA.text(0.02, 0.90, "Non-CISS (chi=0) baseline:\n<=0.019% aniso, <=0.004% flip", transform=axA.transAxes,
+    axA.text(0.02, 0.90, "Non-CISS (chi=0) baseline:\n<=0.019% aniso, 0.000% flip", transform=axA.transAxes,
              fontsize=7.6, color="#555555", bbox=dict(boxstyle="round,pad=0.3", fc="#F5F5F7", ec="#CCCCCC"))
 
-    # --- Panel B: Multi-Nucleus Overhauser Bath Architecture Selection Principle (N = 256) ---
+    # --- Panel B: Multi-Nucleus Overhauser Bath Architecture Selection Principle (N = 256, 128 pairs) ---
     axB = fig.add_subplot(gs[0, 1])
     arch_styles = [
         ("RefProbe_OneSite_r2.5nm", "Reference-Probe (sigma2=0, r=2.5 nm, 5 us)", "#4F44E1", "o", "-"),
@@ -104,10 +104,10 @@ def make_fig3():
     axB.axhline(1.0, color="#333333", linestyle=":", linewidth=0.9, alpha=0.7)
     axB.text(0.76, 1.18, "1% viable floor", fontsize=7.4, color="#333333")
     axB.set_xlabel("Flavin Overhauser Bath Broadening sigma_1 (mT)")
-    axB.set_ylabel("|Polarity Flip Yield Shift| (%, +/- 1 SE)")
+    axB.set_ylabel("|Polarity Flip Yield Shift| (%, +/- 1 MC SE)")
     axB.set_xlim(-0.03, 1.05)
     axB.set_ylim(-0.2, 9.2)
-    axB.set_title("B. Multi-Nucleus Bath Selection Principle (N = 256)", loc="left", pad=8)
+    axB.set_title("B. Multi-Nucleus Bath Selection Principle (128 Antithetic Pairs)", loc="left", pad=8)
     axB.legend(frameon=True, facecolor="white", edgecolor="#DDDDDD", framealpha=0.95, loc="upper right", fontsize=7.3)
 
     # --- Panel C: Mammalian Chromatin LSD1/KDM1A Superoxide Kill-Switch ---
@@ -168,7 +168,7 @@ def make_fig4():
     fig = plt.figure(figsize=(14.6, 10.6), dpi=300)
     gs = gridspec.GridSpec(2, 2, hspace=0.44, wspace=0.36, left=0.07, right=0.96, top=0.92, bottom=0.08)
     fig.suptitle(
-        "Stage 2B: Open-Data Terrestrial Genomics Audit — Biogeographic Confounding, Somatic UV-B Photolyase Funnel & Chromatin Bias",
+        "Open-Data Terrestrial Genomics Audit — Biogeographic Confounding, Somatic UV-B/UV-C Spectra & Gene-Level Chromatin Bias",
         fontsize=11.8, fontweight="bold", y=0.97
     )
 
@@ -219,8 +219,9 @@ def make_fig4():
     grab(df_th_reg, "Thlaspi_Global_All", "dna_singleton", "B_tot_uT", "Ta: DNA-TE Singletons", "#009E73")
 
     yp = np.arange(len(rows_f))[::-1]
-    axB.axvspan(-0.038, 0.038, color="#4F44E1", alpha=0.18, label="Predicted CISS-RefProbe range (+/-3.8%)")
-    axB.axvline(0.0, color="#222222", linestyle="--", linewidth=1.0)
+    # Common-scale CISS-Opt model bound per 1 SD |B| (1.49-2.61 uT -> +/-0.006 log-units, i.e. <=0.6%)
+    axB.axvspan(-0.006, 0.006, color="#4F44E1", alpha=0.35, label="Matched-scale CISS bound (<=0.6% / 1 SD |B|)")
+    axB.axvline(0.0, color="#222222", linestyle="--", linewidth=0.9)
     for y_i, (lbl, beta, se, pv, col) in zip(yp, rows_f):
         axB.errorbar(beta, y_i, xerr=1.96 * se, fmt="o", color=col, ecolor=col, elinewidth=1.6, capsize=3.5, markersize=6)
         p_txt = f"p={pv:.1e}" if pv < 0.001 else f"p={pv:.2f}"
@@ -229,13 +230,13 @@ def make_fig4():
     axB.set_yticklabels([r[0] for r in rows_f], fontsize=8.0)
     axB.set_xlabel("Partial Slope beta (log-count per 1 SD |B|, +/- 95% HC3 CI)")
     axB.set_xlim(-0.88, 1.06)
-    axB.set_ylim(-1.15, 7.65)
-    axB.set_title("B. Cross-Species Partial Regression Audit (Controlled M2)", loc="left", pad=8)
-    axB.legend(frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left", fontsize=7.5)
+    axB.set_ylim(-1.25, 7.65)
+    axB.set_title("B. Cross-Species Partial Regression Audit (Matched 1 SD |B| Scale)", loc="left", pad=8)
+    axB.legend(frameon=True, facecolor="white", edgecolor="#DDDDDD", loc="lower left", fontsize=7.3)
 
     # --- Panel C: Direct De Novo Somatic NanoSeq UV-B vs UV-C Spectrum ---
     axC = fig.add_subplot(gs[1, 0])
-    classes = ["C>T\n(Photolyase)", "C>A\n(Oxidative)", "T>A", "T>C", "T>G", "C>G", "Indel / SNV\n(x100%)"]
+    classes = ["C>T\n(Canonical)", "C>A\n(Canonical)", "T>A", "T>C", "T>G", "C>G", "Indel / SNV\n(x100%)"]
     cols_ns = ["CT_dipyrimidine_frac_pct", "CA_oxidative_frac_pct", "TA_frac_pct", "TC_frac_pct", "TG_frac_pct", "CG_frac_pct"]
     uvb = df_ns[df_ns["sample"] == "UVB_1"].iloc[0]
     uvc = df_ns[df_ns["sample"] == "UVC_01"].iloc[0]
@@ -260,14 +261,14 @@ def make_fig4():
     axC.set_title("C. Arabidopsis NanoSeq Somatic UV-B vs UV-C Spectrum (Meyer 2025)", loc="left", pad=8)
     axC.legend(frameon=False, loc="upper right", fontsize=7.6)
 
-    # --- Panel D: Epigenomic Chromatin-State Stratification (Monroe 2022, N=27,206) ---
+    # --- Panel D: Baseline Gene-Level Chromatin Associations (Monroe 2022, N=27,206) ---
     axD = fig.add_subplot(gs[1, 1])
     keep_feats = ["H3K4me1", "H3K4me2", "H3K4me3", "GC_content_pct", "H3K27me1", "H3K9me2", "H3K9me1"]
     lbl_map = {
-        "H3K4me1": "H3K4me1\n(LSD1 sub.)",
-        "H3K4me2": "H3K4me2\n(LSD1 sub.)",
+        "H3K4me1": "H3K4me1\n(Gene body)",
+        "H3K4me2": "H3K4me2\n(Gene body)",
         "H3K4me3": "H3K4me3\n(Promoter)",
-        "GC_content_pct": "GC%\n(G4 prop.)",
+        "GC_content_pct": "GC%\n(Coding)",
         "H3K27me1": "H3K27me1\n(Heteroch.)",
         "H3K9me2": "H3K9me2\n(TE silenc.)",
         "H3K9me1": "H3K9me1\n(Heteroch.)",
@@ -275,8 +276,8 @@ def make_fig4():
     subD = df_mon.set_index("chromatin_feature").loc[keep_feats]
     xD = np.arange(len(keep_feats))
     wD = 0.36
-    bD1 = axD.bar(xD - wD / 2, subD["Q4_over_Q1_SNV_ratio"], width=wD, color="#0072B2", edgecolor="#222222", linewidth=0.6, label="SNV Rate (Q4 / Q1)")
-    bD2 = axD.bar(xD + wD / 2, subD["Q4_over_Q1_InDel_ratio"], width=wD, color="#D55E00", edgecolor="#222222", linewidth=0.6, label="InDel Rate (Q4 / Q1)")
+    bD1 = axD.bar(xD - wD / 2, subD["Q4_over_Q1_SNV_ratio"], width=wD, color="#0072B2", edgecolor="#222222", linewidth=0.6, label="Mean Per-Gene SNV/kb (Q4 / Q1)")
+    bD2 = axD.bar(xD + wD / 2, subD["Q4_over_Q1_InDel_ratio"], width=wD, color="#D55E00", edgecolor="#222222", linewidth=0.6, label="Mean Per-Gene InDel/kb (Q4 / Q1)")
     axD.axhline(1.0, color="#222222", linestyle="--", linewidth=1.0)
     for bar in bD1:
         h = bar.get_height()
@@ -286,10 +287,10 @@ def make_fig4():
         axD.text(bar.get_x() + bar.get_width() / 2 + 0.05, h + 0.04, f"{h:.2f}x", ha="center", va="bottom", fontsize=6.7, color="#A83800", fontweight="bold")
     axD.set_xticks(xD)
     axD.set_xticklabels([lbl_map[k] for k in keep_feats], fontsize=7.7)
-    axD.set_ylabel("Top vs Bottom Quartile Mutation Rate Ratio (Q4 / Q1)")
+    axD.set_ylabel("Mean Per-Gene CDS-Norm. Count Ratio (Q4 / Q1)")
     axD.set_ylim(0, 2.38)
-    axD.set_title("D. Chromatin-State & LSD1/G4 Substrate Bias (Monroe 2022, N=27,206)", loc="left", pad=8)
-    axD.legend(frameon=False, loc="upper left", fontsize=8.0)
+    axD.set_title("D. Baseline Gene-Level Chromatin Associations (Monroe 2022, N=27,206)", loc="left", pad=8)
+    axD.legend(frameon=False, loc="upper left", fontsize=7.6)
 
     for ext in ("png", "svg"):
         fig.savefig(os.path.join(ASSETS_DIR, f"fig4_open_data_terrestrial_genomics_audit.{ext}"), dpi=300)

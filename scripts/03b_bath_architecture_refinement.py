@@ -84,7 +84,7 @@ def run_refinement():
                 pp[i], _, e1 = solver1.solve_yield(prep, 50.0, 0.0, 0.0, b1[i], b2[i])
                 pm[i], _, e2 = solver1.solve_yield(prep, 50.0, 180.0, 0.0, b1[i], b2[i])
                 ppole[i], _, e3 = solver1.solve_yield(prep, 65.0, 5.0, 0.0, b1[i], b2[i])
-                psaa[i], _, e4 = solver1.solve_yield(prep, 23.0, 50.0, 0.0, b1[i], b2[i])
+                psaa[i], _, e4 = solver1.solve_yield(prep, 23.0, 130.0, 0.0, b1[i], b2[i])
                 peq[i], _, e5 = solver1.solve_yield(prep, 35.0, 90.0, 0.0, b1[i], b2[i])
                 phmf[i], _, e6 = solver1.solve_yield(prep, 0.0, 0.0, 0.0, b1[i], b2[i])
                 max_err = max(max_err, e1, e2, e3, e4, e5, e6)
@@ -94,9 +94,25 @@ def run_refinement():
             diff_geo = ppole - psaa
             diff_eq = ppole - peq
             rel_pol = 100.0 * float(np.mean(diff_pol)) / mean50
-            rel_pol_se = 100.0 * float(np.std(diff_pol, ddof=1) / np.sqrt(n_s)) / mean50 if n_s > 1 else 0.0
-            rel_geo = 100.0 * float(np.mean(diff_geo)) / (0.5 * (float(np.mean(ppole)) + float(np.mean(psaa))))
-            rel_geo_se = 100.0 * float(np.std(diff_geo, ddof=1) / np.sqrt(n_s)) / (0.5 * (float(np.mean(ppole)) + float(np.mean(psaa)))) if n_s > 1 else 0.0
+            mean_geo = 0.5 * (float(np.mean(ppole)) + float(np.mean(psaa)))
+            rel_geo = 100.0 * float(np.mean(diff_geo)) / mean_geo
+            if n_s > 1:
+                m_pairs = n_s // 2
+                # Antithetic-pair averages (M = 128 independent pairs) with ratio delta-method SE
+                p_num = 0.5 * (diff_pol[:m_pairs] + diff_pol[m_pairs:])
+                p_den = 0.25 * ((pp[:m_pairs] + pm[:m_pairs]) + (pp[m_pairs:] + pm[m_pairs:]))
+                r_pol_hat = float(np.mean(p_num) / np.mean(p_den))
+                lin_pol = (p_num - r_pol_hat * p_den) / float(np.mean(p_den))
+                rel_pol_se = 100.0 * float(np.std(lin_pol, ddof=1) / np.sqrt(m_pairs))
+
+                g_num = 0.5 * (diff_geo[:m_pairs] + diff_geo[m_pairs:])
+                g_den = 0.25 * ((ppole[:m_pairs] + psaa[:m_pairs]) + (ppole[m_pairs:] + psaa[m_pairs:]))
+                r_geo_hat = float(np.mean(g_num) / np.mean(g_den))
+                lin_geo = (g_num - r_geo_hat * g_den) / float(np.mean(g_den))
+                rel_geo_se = 100.0 * float(np.std(lin_geo, ddof=1) / np.sqrt(m_pairs))
+            else:
+                rel_pol_se = 0.0
+                rel_geo_se = 0.0
             rel_eq = 100.0 * float(np.mean(diff_eq)) / (0.5 * (float(np.mean(ppole)) + float(np.mean(peq))))
             rel_hmf = 100.0 * (mean50 - float(np.mean(phmf))) / float(np.mean(phmf))
 

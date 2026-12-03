@@ -317,24 +317,27 @@ def run_stage_2a():
         H_int = slv.build_H_int(**h_kw)
         prep = slv.prepare_base(H_int, k_b_per_us=kb, k_f_per_us=kf, tau_rel_1_us=t1, tau_rel_2_us=t2, chi_deg=chi)
         phi0, _, e0 = slv.solve_yield(prep, 0.0, 0.0)
-        phis_50 = []
+        phis_pos = []
+        phis_neg = []
         max_err = e0
         for th in thetas_13:
-            pb, _, e = slv.solve_yield(prep, 50.0, th)
-            phis_50.append(pb)
-            max_err = max(max_err, e)
-        phis_50 = np.array(phis_50)
-        # Signed polarity flip along optimal angle (compare th and 180-th)
-        asym = 0.5 * (phis_50 - phis_50[::-1])
-        sym = 0.5 * (phis_50 + phis_50[::-1])
-        mean_50 = float(np.mean(phis_50))
-        rel_aniso_pct = 100.0 * (np.max(phis_50) - np.min(phis_50)) / mean_50
-        rel_pol_pct = 100.0 * (2.0 * np.max(np.abs(asym))) / mean_50
-        # Geographic SAA (23 uT, I=-40 deg -> th=50 deg) vs Pole (65 uT, I=85 deg -> th=5 deg)
-        # Also evaluate at fixed optimal polar angle (th=0 deg) for pure field magnitude + inclination
-        p_saa, _, e_saa = slv.solve_yield(prep, 23.0, 50.0)
-        p_pole, _, e_pol = slv.solve_yield(prep, 65.0, 5.0)
-        p_eq, _, e_eq = slv.solve_yield(prep, 35.0, 90.0)
+            pb_p, _, ep = slv.solve_yield(prep, 50.0, th, 0.0)
+            pb_m, _, em = slv.solve_yield(prep, -50.0, th, 0.0)
+            phis_pos.append(pb_p)
+            phis_neg.append(pb_m)
+            max_err = max(max_err, ep, em)
+        phis_pos = np.array(phis_pos)
+        phis_neg = np.array(phis_neg)
+        phis_all = np.concatenate([phis_pos, phis_neg])
+        # True full-vector magnetic-field inversion: B -> -B at each orientation (theta, phi=0)
+        mean_50 = float(np.mean(phis_all))
+        rel_aniso_pct = 100.0 * (np.max(phis_all) - np.min(phis_all)) / mean_50
+        rel_pol_pct = 100.0 * np.max(np.abs(phis_pos - phis_neg)) / mean_50
+        # Geographic SAA (23 uT, I=-40 deg -> theta = 90 - I = 130 deg from downward vertical)
+        # vs Pole (65 uT, I=+85 deg -> theta = 90 - I = 5 deg) and Equator (35 uT, I=0 -> theta = 90 deg)
+        p_saa, _, e_saa = slv.solve_yield(prep, 23.0, 130.0, 0.0)
+        p_pole, _, e_pol = slv.solve_yield(prep, 65.0, 5.0, 0.0)
+        p_eq, _, e_eq = slv.solve_yield(prep, 35.0, 90.0, 0.0)
         max_err = max(max_err, e_saa, e_pol, e_eq)
         rel_geo_saa_pole_pct = 100.0 * (p_pole - p_saa) / (0.5 * (p_pole + p_saa))
         rel_geo_eq_pole_pct = 100.0 * (p_pole - p_eq) / (0.5 * (p_pole + p_eq))
